@@ -459,6 +459,8 @@
               </div>
             </div>
 
+            <p id="destination-estimate-note" class="text-xs text-slate-600 empty:hidden" aria-live="polite"></p>
+
             <!-- Action Buttons -->
             <div class="pt-3 space-y-2.5">
               <button type="button" onclick="openQuoteModal()" class="w-full py-3.5 px-4 rounded-xl bg-gold hover:bg-gold-light text-navy font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
@@ -698,7 +700,7 @@
         <!-- Contract Terms Footer -->
         <div class="text-[11px] text-slate-500 border-t border-slate-200 pt-4 flex flex-wrap justify-between gap-2">
           <span>Terms: 20% B2B allocation deposit upon acceptance; balance 14 days prior to departure.</span>
-          <span class="font-semibold text-navy">EC 561/2006 Compliant Schedule</span>
+          <span id="doc-schedule-status" class="font-semibold text-navy"></span>
         </div>
       </div>
 
@@ -768,16 +770,27 @@
     };
 
     const DESTINATIONS = [
-      { id: 'windsor', name: 'Windsor Castle', lat: 51.4839, lng: -0.6044, dwellHrs: 2.0, parkingFee: 35, tag: 'Royal' },
-      { id: 'stonehenge', name: 'Stonehenge Visitor Centre', lat: 51.1789, lng: -1.8262, dwellHrs: 1.5, parkingFee: 0, tag: 'UNESCO' },
-      { id: 'bath', name: 'City of Bath & Roman Baths', lat: 51.3811, lng: -2.3590, dwellHrs: 2.5, parkingFee: 45, tag: 'Heritage' },
-      { id: 'oxford', name: 'Oxford University & Colleges', lat: 51.7520, lng: -1.2577, dwellHrs: 2.0, parkingFee: 40, tag: 'Academic' },
-      { id: 'cotswolds', name: 'Cotswolds (Bourton-on-the-Water)', lat: 51.8837, lng: -1.7580, dwellHrs: 1.75, parkingFee: 30, tag: 'Villages' },
-      { id: 'stratford', name: 'Stratford-upon-Avon', lat: 52.1917, lng: -1.7083, dwellHrs: 2.0, parkingFee: 32, tag: 'Shakespeare' },
-      { id: 'cambridge', name: 'Cambridge Backs & Colleges', lat: 52.2053, lng: 0.1218, dwellHrs: 2.25, parkingFee: 38, tag: 'Academic' },
-      { id: 'lakedistrict', name: 'Lake District (Windermere)', lat: 54.3795, lng: -2.9061, dwellHrs: 3.0, parkingFee: 40, tag: 'Highlands' },
-      { id: 'edinburgh', name: 'Edinburgh Castle & Royal Mile', lat: 55.9486, lng: -3.1999, dwellHrs: 4.0, parkingFee: 55, tag: 'Scotland' },
-      { id: 'dovercalais', name: 'Dover / Calais Cross-Channel Shuttle', lat: 51.1279, lng: 1.3134, dwellHrs: 2.5, parkingFee: 195, tag: 'Europe' }
+      { id: 'windsor', name: 'Windsor Castle', lat: 51.4839, lng: -0.6044, dwellHrs: 2.0, parkingFee: 35, tag: 'Royal', region: 'England', milesFromLondon: 25, parkingNote: 'Coach park booking required; central town access tight' },
+      { id: 'stonehenge', name: 'Stonehenge Visitor Centre', lat: 51.1789, lng: -1.8262, dwellHrs: 1.5, parkingFee: 0, tag: 'UNESCO', region: 'England', milesFromLondon: 90, parkingNote: 'Dedicated visitor coach park; timed entry slots advised' },
+      { id: 'bath', name: 'City of Bath & Roman Baths', lat: 51.3811, lng: -2.3590, dwellHrs: 2.5, parkingFee: 45, tag: 'Heritage', region: 'England', milesFromLondon: 115, parkingNote: 'Strict city-centre coach restrictions; use designated bays/parks' },
+      { id: 'oxford', name: 'Oxford University & Colleges', lat: 51.7520, lng: -1.2577, dwellHrs: 2.0, parkingFee: 40, tag: 'Academic', region: 'England', milesFromLondon: 60, parkingNote: 'Limited drop-off/pick-up; advance coach bay booking essential' },
+      { id: 'cotswolds', name: 'Cotswolds (Bourton-on-the-Water)', lat: 51.8837, lng: -1.7580, dwellHrs: 1.75, parkingFee: 30, tag: 'Villages', region: 'England', milesFromLondon: 95, parkingNote: 'Narrow rural roads & limited coach bays in village centres' },
+      { id: 'stratford', name: 'Stratford-upon-Avon', lat: 52.1917, lng: -1.7083, dwellHrs: 2.0, parkingFee: 32, tag: 'Shakespeare', region: 'England', milesFromLondon: 105, parkingNote: 'Riverside/town coach parking available; allow walking time' },
+      { id: 'cambridge', name: 'Cambridge Backs & Colleges', lat: 52.2053, lng: 0.1218, dwellHrs: 2.25, parkingFee: 38, tag: 'Academic', region: 'England', milesFromLondon: 62, parkingNote: 'Park & ride / designated coach set-down points only' },
+      { id: 'lakedistrict', name: 'Lake District (Windermere)', lat: 54.3795, lng: -2.9061, dwellHrs: 3.0, parkingFee: 40, tag: 'Highlands', region: 'England', milesFromLondon: 270, parkingNote: 'Winding A/B roads; allow buffer for scenic traffic & parking' },
+      { id: 'edinburgh', name: 'Edinburgh Castle & Royal Mile', lat: 55.9486, lng: -3.1999, dwellHrs: 4.0, parkingFee: 55, tag: 'Scotland', region: 'Scotland', milesFromLondon: 400, parkingNote: 'Old Town restrictions; coach drop-off/parking requires planning' },
+      { id: 'dovercalais', name: 'Dover / Calais Cross-Channel Shuttle', lat: 51.1279, lng: 1.3134, dwellHrs: 2.5, parkingFee: 195, tag: 'Europe', region: 'Europe Gateway', milesFromLondon: 78, parkingNote: 'Port check-in buffer, security & ferry/shuttle crossing time' },
+      { id: 'glasgow', name: 'Glasgow City & West End', lat: 55.8642, lng: -4.2518, dwellHrs: 2.5, parkingFee: null, region: 'Scotland', milesFromLondon: 395, parkingNote: 'Urban coach bays; good base for central & western Scotland' },
+      { id: 'loch-lomond-trossachs', name: 'Loch Lomond & The Trossachs', lat: 56.0037, lng: -4.5839, dwellHrs: 3, parkingFee: null, region: 'Scotland', milesFromLondon: 425, parkingNote: 'Scenic lochside roads; check height/width & layby limits' },
+      { id: 'st-andrews', name: 'St Andrews & Fife Coast', lat: 56.3398, lng: -2.7967, dwellHrs: 2.5, parkingFee: null, region: 'Scotland', milesFromLondon: 430, parkingNote: 'Coastal town access; book coach parking ahead in peak season' },
+      { id: 'inverness-loch-ness', name: 'Inverness & Loch Ness', lat: 57.4778, lng: -4.2247, dwellHrs: 4, parkingFee: null, region: 'Scotland', milesFromLondon: 540, parkingNote: 'Highland transit distances; best paired with overnight stay' },
+      { id: 'isle-of-skye', name: 'Isle of Skye (Portree)', lat: 57.4125, lng: -6.1942, dwellHrs: 4, parkingFee: null, region: 'Scotland', milesFromLondon: 630, parkingNote: 'Single-track/winding Highland routes; allow generous transit days' },
+      { id: 'dublin', name: 'Dublin City (Trinity College & Temple Bar)', lat: 53.3438, lng: -6.2546, dwellHrs: 4, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 335, parkingNote: 'Via Holyhead–Dublin ferry (~3h15m–3h30m); city coach limits' },
+      { id: 'galway-connemara', name: 'Galway & Connemara', lat: 53.2707, lng: -9.0568, dwellHrs: 3.5, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 465, parkingNote: 'West coast driving; allow extra time on rural Atlantic roads' },
+      { id: 'cliffs-of-moher', name: 'Cliffs of Moher (Co. Clare)', lat: 52.9715, lng: -9.4309, dwellHrs: 2.5, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 495, parkingNote: 'Dedicated coach parking; advance group booking recommended' },
+      { id: 'killarney-ring-of-kerry', name: 'Killarney & Ring of Kerry', lat: 52.0599, lng: -9.5044, dwellHrs: 4, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 540, parkingNote: 'Narrow scenic coastal/mountain roads; multi-day pacing advised' },
+      { id: 'cork-blarney', name: 'Cork City & Blarney', lat: 51.8985, lng: -8.4756, dwellHrs: 3, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 485, parkingNote: 'Accessible via Rosslare (~3.5–4h ferry) or Dublin overland' },
+      { id: 'kilkenny-rock-of-cashel', name: 'Kilkenny & Rock of Cashel', lat: 52.6541, lng: -7.2448, dwellHrs: 2.5, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 415, parkingNote: 'Strong inland heritage stop between Dublin/Rosslare and Cork' }
     ];
 
     const FLEET_TIERS = [
@@ -967,7 +980,7 @@
           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-gold/15 hover:border-gold text-xs font-semibold text-navy transition">
           <span class="text-gold-dark font-bold">+</span>
           <span>${dest.name}</span>
-          <span class="text-[10px] text-slate-400 font-normal">(${dest.dwellHrs}h)</span>
+          <span class="text-[10px] text-slate-400 font-normal">(${dest.region} · ${dest.dwellHrs}h)</span>
         </button>
       `).join('');
     }
@@ -1005,6 +1018,12 @@
       let prevPoint = { lat: startHub.lat, lng: startHub.lng };
       const resolvedStops = state.selectedStopIds.map(id => DESTINATIONS.find(d => d.id === id)).filter(Boolean);
 
+      const includesIrishCrossing = resolvedStops.some(stop => stop.region === 'Republic of Ireland');
+      const hasUnpricedParking = resolvedStops.some(stop => stop.parkingFee === null);
+      const estimateNote = includesIrishCrossing
+        ? 'Irish Sea crossing requires a manual itinerary and quote. Mileage and times are rough estimates, and ferry and unpriced parking costs are excluded.'
+        : hasUnpricedParking ? 'Estimate excludes parking charges for stops marked “to confirm”.' : '';
+
       const legDetails = [];
       resolvedStops.forEach(stop => {
         const legMiles = Math.max(12, haversineRoadMiles(prevPoint.lat, prevPoint.lng, stop.lat, stop.lng));
@@ -1012,7 +1031,7 @@
         const legDriveHrs = legMiles / 46;
         liveMiles += legMiles;
         totalDwellHrs += stop.dwellHrs;
-        totalParkingAndTolls += stop.parkingFee;
+        totalParkingAndTolls += stop.parkingFee ?? 0;
         legDetails.push({ ...stop, legMiles, legDriveHrs });
         prevPoint = { lat: stop.lat, lng: stop.lng };
       });
@@ -1047,8 +1066,9 @@
               <div class="min-w-0">
                 <div class="text-xs font-bold text-navy truncate">${stop.name}</div>
                 <div class="text-[11px] text-slate-500">
-                  +${stop.legMiles} mi (~${stop.legDriveHrs.toFixed(1)}h drive) • ${stop.dwellHrs}h stop • Parking ${formatMoney(stop.parkingFee)}
+                  +${stop.legMiles} mi (~${stop.legDriveHrs.toFixed(1)}h drive) • ${stop.dwellHrs}h stop • Parking ${stop.parkingFee === null ? 'to confirm' : formatMoney(stop.parkingFee)}
                 </div>
+                <div class="text-[11px] text-slate-600">${stop.parkingNote} · Approx. ${stop.milesFromLondon} mi from London</div>
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
@@ -1124,6 +1144,18 @@
         compDetail.textContent = 'Includes mandatory 45-minute tachograph rest break after every 4.5 hours of wheel time (absorbed within sightseeing dwell windows).';
       }
 
+      if (includesIrishCrossing) {
+        complianceStatus = 'OPERATOR REVIEW';
+        compCard.className = 'bg-white rounded-2xl border-2 border-amber-400 shadow-sm p-5 sm:p-6';
+        compBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        compBadge.textContent = 'OPERATOR REVIEW';
+        compBox.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950';
+        compHeadline.textContent = 'Confirm Irish Sea ferry and daily driver schedule';
+        compDetail.textContent = estimateNote;
+        document.getElementById('est-finish-time').textContent = 'Confirm timing';
+      }
+      document.getElementById('destination-estimate-note').textContent = estimateNote;
+
       // 6. Net B2B Rate Calculation
       const vehicleHireCost = vehicle.dayRate * state.days;
       const mileageCost = totalMiles * vehicle.perMile;
@@ -1181,6 +1213,7 @@
         days: state.days,
         vehicle,
         resolvedStops,
+        estimateNote,
         totalMiles,
         deadheadMiles,
         dailyAvgDriveHrs,
@@ -1220,6 +1253,7 @@
 
       document.getElementById('doc-operator-name').textContent = document.getElementById('brand-name').textContent;
       document.getElementById('doc-operator-sub').textContent = document.getElementById('brand-subtitle').textContent;
+      document.getElementById('doc-schedule-status').textContent = calc.estimateNote ? 'Indicative estimate · operator confirmation required' : '';
       document.getElementById('doc-dmc-name').textContent = dmcName;
       document.getElementById('doc-dmc-ref').textContent = dmcRef;
       document.getElementById('doc-dmc-date').textContent = dmcDate;
@@ -1237,7 +1271,8 @@
         <strong>Finish:</strong> ${endLabel}<br/>
         <span class="text-slate-500 mt-1 inline-block">
           Duration: ${calc.days} Day(s) • Est. Distance: ${calc.totalMiles} miles (incl. depot deadhead) •
-          Tachograph Status: <strong>${calc.complianceStatus}</strong> (${calc.dailyAvgDriveHrs.toFixed(1)}h avg wheel time/day)
+          Route status: <strong>${calc.complianceStatus}</strong> (${calc.dailyAvgDriveHrs.toFixed(1)}h avg wheel time/day)
+          ${calc.estimateNote ? `<br>${calc.estimateNote}` : ''}
         </span>
       `;
 
@@ -1290,8 +1325,9 @@
         `Vehicle: ${calc.vehicle.name} (${calc.pax} Pax | ${calc.days} Day${calc.days > 1 ? 's' : ''})`,
         `Route: ${calc.startHub.name} → ${stops}`,
         `Est. Distance: ${calc.totalMiles} mi | EC 561/2006 Status: ${calc.complianceStatus}`,
-        `Net Trade Rate: ${formatMoney(calc.totalNetGbp)} (${formatMoney(calc.perPaxGbp)}/pax) [${state.currency}]`
-      ].join('\n');
+        `Net Trade Rate: ${formatMoney(calc.totalNetGbp)} (${formatMoney(calc.perPaxGbp)}/pax) [${state.currency}]`,
+        calc.estimateNote
+      ].filter(Boolean).join('\n');
 
       // Use textarea + document.execCommand('copy') for reliable iFrame compatibility
       const tempTextArea = document.createElement('textarea');
