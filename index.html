@@ -3,755 +3,726 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexRoute B2B | UK & Europe Inbound Coach Charter & Itinerary Engine</title>
+  <title>ApexRoute B2B — UK, Ireland &amp; Europe Inbound Coach Charter Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
           },
           colors: {
             navy: {
-              DEFAULT: '#0F1E36',
-              light: '#1A3154',
-              dark: '#091324',
+              950: '#07101E',
+              900: '#0B192C',
+              800: '#132844',
+              700: '#1D3B63',
             },
             gold: {
-              DEFAULT: '#C89B3C',
-              light: '#DFB65C',
-              dark: '#A67D26',
-              soft: '#FBF7EE',
-            },
-            canvas: '#F8FAFC',
+              400: '#E2B857',
+              500: '#C89B3C',
+              600: '#A67C24',
+            }
           }
         }
       }
     };
   </script>
   <style>
-    /* Custom subtle scrollbars and print styles */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    body {
+      background-color: #F4F6F9;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
     }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #printable-quote-area, #printable-quote-area * {
-        visibility: visible;
-      }
-      #printable-quote-area {
+      body * { visibility: hidden; }
+      #printable-contract, #printable-contract * { visibility: visible; }
+      #printable-contract {
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
         box-shadow: none !important;
         border: none !important;
+        padding: 0 !important;
       }
-      .no-print {
-        display: none !important;
-      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
-<body class="bg-canvas text-slate-800 font-sans antialiased selection:bg-gold/20 selection:text-navy">
+<body class="min-h-screen flex flex-col antialiased">
 
-  <!-- Toast Notification Container (replaces alert/confirm) -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Non-blocking Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-navy-900 text-white border border-gold-500/40 shadow-2xl rounded-xl px-4 py-3 flex items-center gap-3 text-sm font-medium max-w-sm">
+      <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-gold-500 shrink-0"></span>
+      <span id="toast-text">Action completed</span>
+    </div>
+  </div>
 
-  <!-- Top B2B Trade Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-navy text-white border-b border-white/10 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
-        <!-- Brand / White-Label Operator Identity -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-navy font-extrabold text-lg shadow-inner">
-            <svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 5h8m-4 5h4M5 3h14a2 2 0 012 2v11a2 2 0 01-2 2h-1l1 3h-2l-1-3H8l-1 3H5l1-3H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
-            </svg>
+  <!-- Top Executive Navigation Bar -->
+  <header class="bg-navy-900 text-white border-b border-white/10 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / White-Label Operator Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-extrabold text-lg shadow-inner shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8m-8 5h8m-9 5h10a2 2 0 002-2V7a3 3 0 00-3-3H8a3 3 0 00-3 3v8a2 2 0 002 2zm0 0l-1 3m11-3l1 3" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="brand-name-display" class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white truncate">ApexRoute B2B</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-gold-500/20 text-gold-400 border border-gold-500/30">
+              Trade Portal
+            </span>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="brand-name" class="font-bold text-lg tracking-tight text-white">ApexRoute B2B</span>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-gold/20 text-gold-light border border-gold/30">
-                TRADE PORTAL
-              </span>
-            </div>
-            <p id="brand-subtitle" class="text-xs text-slate-300">UK & Europe Inbound Coach Charter & Itinerary Engine</p>
-          </div>
+          <p id="brand-tagline-display" class="text-xs text-slate-300 truncate">Universal UK, Ireland &amp; Europe Coach Charter Engine</p>
+        </div>
+      </div>
+
+      <!-- Currency Switcher & White-Label Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-navy-800 p-1 rounded-xl border border-white/10 flex items-center text-xs font-bold">
+          <button type="button" onclick="setCurrency('GBP')" id="btn-curr-GBP" class="px-2.5 py-1.5 rounded-lg bg-gold-500 text-navy-950 transition">£ GBP</button>
+          <button type="button" onclick="setCurrency('USD')" id="btn-curr-USD" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition">$ USD</button>
+          <button type="button" onclick="setCurrency('EUR')" id="btn-curr-EUR" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition">€ EUR</button>
         </div>
 
-        <!-- Quick Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
-          <a href="#quote-engine" class="hover:text-gold transition">Instant Quote Engine</a>
-          <a href="#fleet-matrix" class="hover:text-gold transition">Fleet & Net Tiers</a>
-          <a href="#operator-saas" class="hover:text-gold transition">DMC & Operator SaaS</a>
-        </nav>
-
-        <!-- White-Label Switcher & Currency Selector -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Currency Selector -->
-          <div class="flex items-center bg-navy-light rounded-xl p-1 border border-white/10">
-            <button type="button" onclick="setCurrency('GBP')" id="curr-GBP" class="curr-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-gold text-navy transition">£ GBP</button>
-            <button type="button" onclick="setCurrency('USD')" id="curr-USD" class="curr-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">$ USD</button>
-            <button type="button" onclick="setCurrency('EUR')" id="curr-EUR" class="curr-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">€ EUR</button>
-          </div>
-
-          <!-- White-Label Operator Mode Switcher -->
-          <button type="button" onclick="toggleWhiteLabelModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-white border border-white/15 transition">
-            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
-            <span class="hidden sm:inline">White-Label Operator</span>
-            <span class="sm:hidden">Operator</span>
-          </button>
-        </div>
+        <button type="button" onclick="openOperatorModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          <span>Operator</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Executive Hero Banner -->
-  <section class="bg-navy text-white relative overflow-hidden border-b border-slate-200">
-    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C89B3C 1px, transparent 1px); background-size: 24px 24px;"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-8 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs font-semibold tracking-wide">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            EC 561/2006 & UK PSV DRIVERS' HOURS VERIFIED ENGINE
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-            Instant B2B Group Coach Quoting &amp; <span class="text-gold">Route Feasibility</span> for Inbound DMCs.
-          </h1>
-          <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-            Eliminate 48-hour email chains. Price 16-seater executive minicoaches to 53-seater touring coaches in seconds—complete with deadhead depot mileage, London ULEZ/congestion fees, legal driver rest checks, and instant net B2B contracts.
-          </p>
-        </div>
-
-        <!-- Quick Preset Scenarios for Instant Demo -->
-        <div class="lg:col-span-4 bg-navy-light/90 border border-white/15 rounded-2xl p-4 sm:p-5 shadow-xl">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-gold">Load Sample DMC Brief</span>
-            <span class="text-[11px] text-slate-400">1-Click Test</span>
-          </div>
-          <div class="space-y-2">
-            <button type="button" onclick="loadPreset('classic_day')" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center justify-between group">
-              <div>
-                <div class="text-xs font-semibold text-white group-hover:text-gold transition">1. Classic West Country Day (Compliant)</div>
-                <div class="text-[11px] text-slate-400">24 Pax • LHR → Windsor, Stonehenge &amp; Bath</div>
-              </div>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">GREEN</span>
-            </button>
-            <button type="button" onclick="loadPreset('amber_push')" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center justify-between group">
-              <div>
-                <div class="text-xs font-semibold text-white group-hover:text-gold transition">2. Cotswolds &amp; Oxford Extended Day</div>
-                <div class="text-[11px] text-slate-400">14 Pax • Victoria → Oxford, Cotswolds &amp; Stratford</div>
-              </div>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">AMBER</span>
-            </button>
-            <button type="button" onclick="loadPreset('red_breach')" class="w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center justify-between group">
-              <div>
-                <div class="text-xs font-semibold text-white group-hover:text-gold transition">3. Impossible Single-Day Lake District</div>
-                <div class="text-[11px] text-slate-400">42 Pax • LHR → Lake District Return (1 Day)</div>
-              </div>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">RED ALERT</span>
-            </button>
-          </div>
-        </div>
+  <!-- Quick Open-Jaw & Inbound Scenario Presets Bar -->
+  <div class="bg-white border-b border-slate-200/80 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 text-xs font-bold text-navy-900">
+        <span class="px-2 py-0.5 rounded bg-navy-900 text-gold-400 uppercase tracking-wider text-[10px]">Quick Test</span>
+        <span>Load Real Open-Jaw / Charter Scenarios:</span>
       </div>
-    </div>
-  </section>
-
-  <!-- Main Interactive Quote & Feasibility Engine -->
-  <main id="quote-engine" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-
-      <!-- LEFT COLUMN (7 Cols): Itinerary & Charter Builder -->
-      <div class="lg:col-span-7 space-y-6">
-
-        <!-- Step 1: Charter Parameters Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
-            <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-navy text-gold font-bold text-xs flex items-center justify-center">01</span>
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-navy">Charter Parameters &amp; Fleet Auto-Sizing</h2>
-                <p class="text-xs text-slate-500">Depot deadhead &amp; vehicle class update automatically</p>
-              </div>
-            </div>
-            <span id="depot-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">
-              Base Depot: Heathrow / Feltham
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Pickup Hub -->
-            <div>
-              <label for="pickup-hub" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                Start / Pickup Hub
-              </label>
-              <select id="pickup-hub" onchange="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-navy focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
-                <option value="LHR">London Heathrow Airport (LHR)</option>
-                <option value="LGW">London Gatwick Airport (LGW)</option>
-                <option value="VIC">Central London — Victoria Coach Hub</option>
-                <option value="STP">Central London — St Pancras Eurostar</option>
-              </select>
-            </div>
-
-            <!-- Return / Drop-off Hub -->
-            <div>
-              <label for="dropoff-hub" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                End / Drop-off Hub
-              </label>
-              <select id="dropoff-hub" onchange="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-navy focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
-                <option value="SAME">Return to Pickup Hub (Round Trip)</option>
-                <option value="VIC">Central London Hotel / Victoria</option>
-                <option value="LHR">London Heathrow Airport (LHR)</option>
-                <option value="LGW">London Gatwick Airport (LGW)</option>
-              </select>
-            </div>
-
-            <!-- Group Size (Pax) -->
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="pax-count" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                  Group Size (Passengers)
-                </label>
-                <span id="pax-display" class="text-xs font-bold text-navy bg-gold/20 px-2 py-0.5 rounded-md">24 Pax</span>
-              </div>
-              <input id="pax-count" type="range" min="4" max="53" value="24" oninput="recalculateAll()" class="w-full accent-navy cursor-pointer h-2 bg-slate-200 rounded-lg" />
-              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                <span>4 (VIP)</span>
-                <span>16 (Mini)</span>
-                <span>30 (Midi)</span>
-                <span>53 (Full)</span>
-              </div>
-            </div>
-
-            <!-- Charter Duration -->
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                Charter Duration (Days)
-              </label>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="adjustDays(-1)" class="w-10 h-10 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 font-bold text-navy flex items-center justify-center transition">−</button>
-                <div class="flex-1 text-center rounded-xl border border-slate-200 bg-slate-50 py-2">
-                  <span id="days-display" class="text-sm font-bold text-navy">1 Day</span>
-                  <span id="duration-type-label" class="block text-[10px] text-slate-500">Single-Day Excursion</span>
-                </div>
-                <button type="button" onclick="adjustDays(1)" class="w-10 h-10 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 font-bold text-navy flex items-center justify-center transition">+</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Auto-Assigned Vehicle Banner -->
-          <div class="mt-5 p-3.5 rounded-xl bg-navy text-white flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M8 17a2 2 0 11-4 0 2 2 0 014 0zm8 0a2 2 0 104 0 2 2 0 00-4 0zM3 9h18M4 5h16a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z" />
-                </svg>
-              </div>
-              <div>
-                <div class="flex items-center gap-2">
-                  <span id="assigned-vehicle-name" class="text-sm font-bold text-white">30-Seater Executive Midi Coach</span>
-                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gold text-navy">AUTO-ASSIGNED</span>
-                </div>
-                <p id="assigned-vehicle-specs" class="text-xs text-slate-300 mt-0.5">Euro VI ULEZ Compliant • Dedicated Luggage Hold • PA &amp; Climate Control</p>
-              </div>
-            </div>
-            <div class="text-right">
-              <div class="text-[11px] text-slate-400">Base Day Rate</div>
-              <div id="vehicle-base-rate-badge" class="text-sm font-bold text-gold">£680 / day</div>
-            </div>
-          </div>
-
-          <!-- Operational Toggles -->
-          <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-gold/60 cursor-pointer transition bg-slate-50/50">
-              <div>
-                <span class="text-xs font-bold text-navy block">Double-Manning (2nd Relief Driver)</span>
-                <span class="text-[11px] text-slate-500">Extends legal shift to 21h spreadover (+£260/day)</span>
-              </div>
-              <input id="double-driver-toggle" type="checkbox" onchange="recalculateAll()" class="w-4 h-4 accent-navy rounded cursor-pointer" />
-            </label>
-
-            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-gold/60 cursor-pointer transition bg-slate-50/50">
-              <div>
-                <span class="text-xs font-bold text-navy block">Blue Badge / Multilingual Guide</span>
-                <span class="text-[11px] text-slate-500">Licensed tour guide onboard (+£290/day)</span>
-              </div>
-              <input id="guide-toggle" type="checkbox" onchange="recalculateAll()" class="w-4 h-4 accent-navy rounded cursor-pointer" />
-            </label>
-          </div>
-        </div>
-
-        <!-- Step 2: Multi-Stop Itinerary Builder -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
-            <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-navy text-gold font-bold text-xs flex items-center justify-center">02</span>
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-navy">Multi-Stop UK &amp; Cross-Channel Itinerary</h2>
-                <p class="text-xs text-slate-500">Select destinations in visiting order; coach parking &amp; dwell times included</p>
-              </div>
-            </div>
-            <button type="button" onclick="clearStops()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition">
-              Clear All Stops
-            </button>
-          </div>
-
-          <!-- Quick Add Destination Pills -->
-          <div class="mb-4">
-            <span class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">
-              + Add Destination Stop
-            </span>
-            <div id="destination-pills" class="flex flex-wrap gap-2">
-              <!-- Populated dynamically by JS -->
-            </div>
-          </div>
-
-          <!-- Active Route Sequence List -->
-          <div class="bg-slate-50 rounded-xl border border-slate-200/80 p-3.5">
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2.5 px-1">
-              <span>Active Route Sequence</span>
-              <span id="stop-count-label">3 Stops Selected</span>
-            </div>
-
-            <!-- Start Anchor -->
-            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200 mb-2">
-              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0">S</span>
-              <div class="flex-1 min-w-0">
-                <div id="route-start-label" class="text-xs font-bold text-navy truncate">London Heathrow Airport (LHR)</div>
-                <div class="text-[11px] text-slate-500">Includes 30-min staging &amp; passenger boarding</div>
-              </div>
-              <span class="text-[11px] font-semibold text-slate-400">08:00 Dep</span>
-            </div>
-
-            <!-- Dynamic Stops Container -->
-            <div id="active-stops-list" class="space-y-2 my-2">
-              <!-- Populated dynamically -->
-            </div>
-
-            <!-- End Anchor -->
-            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200 mt-2">
-              <span class="w-6 h-6 rounded-full bg-navy text-gold font-bold text-xs flex items-center justify-center shrink-0">E</span>
-              <div class="flex-1 min-w-0">
-                <div id="route-end-label" class="text-xs font-bold text-navy truncate">Return to London Heathrow Airport (LHR)</div>
-                <div id="route-deadhead-note" class="text-[11px] text-slate-500">Deadhead depot return: 12 mi • 25 mins</div>
-              </div>
-              <span id="est-finish-time" class="text-[11px] font-bold text-navy">Est. 19:15</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT COLUMN (5 Cols): Live Compliance Guardrail & Net B2B Rate Card -->
-      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-20">
-
-        <!-- Live UK/EU Drivers' Hours & Feasibility Guardrail Card -->
-        <div id="compliance-card" class="bg-white rounded-2xl border-2 border-emerald-500/60 shadow-sm p-5 sm:p-6 transition-colors">
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">EC 561/2006 &amp; DVSA Guardrail</span>
-              <h3 class="text-base sm:text-lg font-bold text-navy">Route &amp; Driver Feasibility</h3>
-            </div>
-            <span id="compliance-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
-              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-              COMPLIANT
-            </span>
-          </div>
-
-          <!-- Operational Metrics Grid -->
-          <div class="grid grid-cols-3 gap-2.5 mb-4">
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-              <span class="block text-[10px] font-semibold uppercase text-slate-500">Total Distance</span>
-              <span id="metric-miles" class="text-sm sm:text-base font-extrabold text-navy">248 mi</span>
-              <span id="metric-deadhead" class="block text-[10px] text-slate-400">incl. 18 mi deadhead</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-              <span class="block text-[10px] font-semibold uppercase text-slate-500">Wheel Driving</span>
-              <span id="metric-driving" class="text-sm sm:text-base font-extrabold text-navy">5.4 hrs</span>
-              <span id="metric-driving-limit" class="block text-[10px] text-slate-400">Limit: 9.0h / day</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-              <span class="block text-[10px] font-semibold uppercase text-slate-500">Duty Spread</span>
-              <span id="metric-duty" class="text-sm sm:text-base font-extrabold text-navy">11.2 hrs</span>
-              <span id="metric-duty-limit" class="block text-[10px] text-slate-400">Limit: 13.0h (15h ext)</span>
-            </div>
-          </div>
-
-          <!-- Mandatory Breaks & Guardrail Advisory Box -->
-          <div id="compliance-alert-box" class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1.5">
-            <div class="font-bold flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span id="compliance-headline">Schedule clears UK PSV &amp; EU Tachograph limits</span>
-            </div>
-            <p id="compliance-detail" class="text-emerald-800/90 leading-relaxed">
-              Includes mandatory 45-minute tachograph rest break after 4.5 hours of driving (absorbed during sightseeing dwell time).
-            </p>
-          </div>
-        </div>
-
-        <!-- Live Net B2B Trade Rate Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-md overflow-hidden">
-          <div class="bg-navy px-5 py-4 text-white flex items-center justify-between">
-            <div>
-              <span class="text-[11px] font-semibold uppercase tracking-wider text-gold">Confidential Net B2B Rate</span>
-              <h3 class="text-base font-bold">Instant Charter Breakdown</h3>
-            </div>
-            <span id="quote-ref-badge" class="text-xs font-mono bg-white/10 px-2.5 py-1 rounded-lg text-slate-200">
-              #B2B-8492
-            </span>
-          </div>
-
-          <div class="p-5 sm:p-6 space-y-3 text-sm">
-            <div class="flex justify-between items-center text-slate-600">
-              <span id="line-vehicle-label">30-Seater Midi Coach (1 Day)</span>
-              <span id="line-vehicle-cost" class="font-semibold text-navy">£680.00</span>
-            </div>
-            <div class="flex justify-between items-center text-slate-600">
-              <span id="line-mileage-label">Live &amp; Deadhead Mileage (248 mi)</span>
-              <span id="line-mileage-cost" class="font-semibold text-navy">£223.20</span>
-            </div>
-            <div class="flex justify-between items-center text-slate-600">
-              <span id="line-parking-label">Coach Parking, Tolls &amp; ULEZ/CC</span>
-              <span id="line-parking-cost" class="font-semibold text-navy">£85.00</span>
-            </div>
-            <div id="line-subsistence-row" class="hidden justify-between items-center text-slate-600">
-              <span id="line-subsistence-label">Driver Overnight &amp; Subsistence</span>
-              <span id="line-subsistence-cost" class="font-semibold text-navy">£0.00</span>
-            </div>
-            <div id="line-extras-row" class="hidden justify-between items-center text-slate-600">
-              <span id="line-extras-label">2nd Relief Driver / Guide</span>
-              <span id="line-extras-cost" class="font-semibold text-navy">£0.00</span>
-            </div>
-
-            <div class="border-t border-dashed border-slate-200 pt-3 mt-3">
-              <div class="flex items-baseline justify-between">
-                <div>
-                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Total Net Trade Rate</span>
-                  <span class="text-[11px] text-slate-400">Zero-rated UK passenger transport (VAT 0%)</span>
-                </div>
-                <div class="text-right">
-                  <span id="total-net-price" class="text-2xl sm:text-3xl font-extrabold text-navy">£988.20</span>
-                  <span id="per-pax-price" class="block text-xs font-semibold text-gold-dark">£41.18 per passenger</span>
-                </div>
-              </div>
-            </div>
-
-            <p id="destination-estimate-note" class="text-xs text-slate-600 empty:hidden" aria-live="polite"></p>
-
-            <!-- Action Buttons -->
-            <div class="pt-3 space-y-2.5">
-              <button type="button" onclick="openQuoteModal()" class="w-full py-3.5 px-4 rounded-xl bg-gold hover:bg-gold-light text-navy font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                Generate Branded B2B Quote &amp; Contract
-              </button>
-              <button type="button" onclick="copyQuickSummary()" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 hover:bg-slate-50 text-navy font-semibold text-xs transition flex items-center justify-center gap-1.5">
-                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                </svg>
-                Copy WhatsApp / WeChat / Email Net Summary
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Fleet & Net Trade Tiers Reference Section -->
-    <section id="fleet-matrix" class="mt-14 pt-10 border-t border-slate-200">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">Standardized Trade Fleet Matrix</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-navy mt-1">UK &amp; European Inbound Vehicle Classes</h2>
-        </div>
-        <p class="text-xs text-slate-500 max-w-md">
-          All vehicles are Euro VI emission certified (London ULEZ &amp; European Crit'Air compliant), tracked via live GPS, and operated under full UK PSV Operator Licences.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Tier 1 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-gold transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-2.5 py-1 rounded-lg bg-navy/5 text-navy font-bold text-xs">4 – 16 Passengers</span>
-            <span class="text-xs font-bold text-gold-dark">From £460 / day</span>
-          </div>
-          <h3 class="text-base font-bold text-navy">16-Seater Executive Minicoach</h3>
-          <p class="text-xs text-slate-500 mt-1 mb-4">Mercedes-Benz Sprinter Executive class with extended rear luggage boot—ideal for small VIP groups &amp; Cotswolds village lanes.</p>
-          <ul class="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
-            <li>• 16 Reclining Leather Seats + Courier Mic</li>
-            <li>• 16 Medium Suitcases + Hand Luggage</li>
-            <li>• Access to narrow heritage village lanes</li>
-          </ul>
-        </div>
-
-        <!-- Tier 2 -->
-        <div class="bg-white rounded-2xl border-2 border-gold p-5 shadow-sm relative">
-          <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-gold text-navy font-extrabold text-[10px] uppercase tracking-wider">Most Booked B2B</span>
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-2.5 py-1 rounded-lg bg-navy text-gold font-bold text-xs">17 – 30 Passengers</span>
-            <span class="text-xs font-bold text-gold-dark">From £680 / day</span>
-          </div>
-          <h3 class="text-base font-bold text-navy">30-Seater Executive Midi Coach</h3>
-          <p class="text-xs text-slate-500 mt-1 mb-4">Purpose-built mid-size touring coach balancing generous underfloor luggage holds with agile city-centre access.</p>
-          <ul class="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
-            <li>• 30 Touring Seats + USB Charging &amp; A/C</li>
-            <li>• 30 Full-Size Suitcases Underfloor</li>
-            <li>• Ideal for Series Departures &amp; MICE Groups</li>
-          </ul>
-        </div>
-
-        <!-- Tier 3 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-gold transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-2.5 py-1 rounded-lg bg-navy/5 text-navy font-bold text-xs">31 – 53 Passengers</span>
-            <span class="text-xs font-bold text-gold-dark">From £890 / day</span>
-          </div>
-          <h3 class="text-base font-bold text-navy">53-Seater Grand Touring Coach</h3>
-          <p class="text-xs text-slate-500 mt-1 mb-4">Full-specification continental touring coach built for multi-day UK &amp; Cross-Channel itineraries.</p>
-          <ul class="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
-            <li>• Washroom/WC, Server, PA &amp; Dual Monitors</li>
-            <li>• 53 Full-Size Suitcases + Ski/Golf Box Option</li>
-            <li>• Eurotunnel LeShuttle &amp; Dover Ferry Ready</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- B2B Operator SaaS & DMC Value Proposition Section -->
-    <section id="operator-saas" class="mt-14 bg-navy rounded-3xl p-6 sm:p-10 text-white shadow-lg">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-bold uppercase tracking-wider">
-            Built for Inbound DMCs &amp; Independent Operators
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-            Why Travel Buyers &amp; Coach Operators Switch to Instant Quoting
-          </h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Traditional coach charter quoting relies on manual spreadsheet lookups and 2-day email delays—causing overseas tour operators to lose bookings and local PSV operators to underprice deadhead mileage or breach driver duty hours.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-              <div class="text-gold font-bold text-sm mb-1">For Inbound DMCs &amp; Agents</div>
-              <p class="text-xs text-slate-300">Instant net rates in GBP, USD, or EUR with automatic route feasibility checks before pitching clients.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-              <div class="text-gold font-bold text-sm mb-1">For UK &amp; EU Coach Operators</div>
-              <p class="text-xs text-slate-300">Embed white-labeled on your own domain with custom depot postcodes, per-mile rates, and Stripe deposits.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-white text-navy rounded-2xl p-6 shadow-xl">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-gold-dark">White-Label Operator License</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Live Demo Active</span>
-          </div>
-          <div class="text-3xl font-extrabold text-navy mb-1">£149 <span class="text-sm font-medium text-slate-500">/ month per depot</span></div>
-          <p class="text-xs text-slate-500 mb-4">Or 0% SaaS fee with 3.5% confirmed B2B marketplace booking fee.</p>
-          <ul class="space-y-2 text-xs text-slate-700 mb-5">
-            <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Custom brand name, logo &amp; depot deadhead rules</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> EC 561/2006 &amp; GB Domestic drivers' hours guardrail</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> One-click PDF/printable B2B trade quotes</li>
-          </ul>
-          <button type="button" onclick="toggleWhiteLabelModal()" class="w-full py-3 px-4 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-xs transition">
-            Customize White-Label Branding Now
-          </button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-16 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div>
-        <span id="footer-brand-name" class="font-bold text-navy">ApexRoute B2B</span> • UK &amp; Europe Inbound Ground Transport Engine
-      </div>
-      <div>
-        Rates indicative for B2B trade contracting • Subject to live vehicle allocation &amp; EC 561/2006 compliance
-      </div>
-    </div>
-  </footer>
-
-  <!-- MODAL 1: Instant Branded B2B Trade Quote & Digital Contract Generator -->
-  <div id="quote-modal" class="fixed inset-0 z-50 hidden bg-navy/70 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
-    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4">
-      <!-- Modal Top Controls (No Print) -->
-      <div class="bg-navy px-6 py-4 text-white flex items-center justify-between no-print">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
-          <h3 class="font-bold text-sm sm:text-base">Formal B2B Net Quote &amp; Digital Charter Contract</h3>
-        </div>
-        <button type="button" onclick="closeQuoteModal()" class="text-slate-300 hover:text-white p-1 rounded-lg">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="loadScenario('stn_man')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-gold-500/20 text-navy-900 border border-slate-200 transition">
+          Stansted (STN) → Old Trafford &amp; Lakes → Manchester (MAN)
         </button>
-      </div>
-
-      <!-- DMC Agency Inputs (No Print) -->
-      <div class="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 no-print">
-        <span class="block text-xs font-bold uppercase tracking-wider text-navy mb-3">Enter Buyer / DMC Details to Personalize Contract</span>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">DMC / Tour Operator Name</label>
-            <input id="dmc-name-input" type="text" value="Pacific Horizon Inbound Ltd" oninput="updateContractPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-navy focus:border-gold focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tour Series / Group Ref</label>
-            <input id="dmc-ref-input" type="text" value="UK-HERITAGE-2026-09" oninput="updateContractPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-navy focus:border-gold focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Departure Date</label>
-            <input id="dmc-date-input" type="date" value="2026-06-15" oninput="updateContractPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-navy focus:border-gold focus:outline-none" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Printable Formal Quote Sheet -->
-      <div id="printable-quote-area" class="p-6 sm:p-8 bg-white text-slate-800 space-y-6">
-        <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-navy pb-5">
-          <div>
-            <div id="doc-operator-name" class="text-xl font-extrabold text-navy">ApexRoute B2B</div>
-            <div id="doc-operator-sub" class="text-xs text-slate-500">PSV Licensed UK &amp; Continental Coach Operations • Heathrow / London Depot</div>
-          </div>
-          <div class="text-right">
-            <span class="inline-block px-2.5 py-1 rounded bg-gold/20 text-navy font-extrabold text-xs uppercase tracking-wider">Net B2B Charter Quote</span>
-            <div id="doc-quote-id" class="text-xs font-mono text-slate-500 mt-1">Ref: #B2B-8492</div>
-          </div>
-        </div>
-
-        <!-- Buyer & Trip Metadata -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-          <div>
-            <span class="text-slate-400 block">Prepared For (DMC)</span>
-            <span id="doc-dmc-name" class="font-bold text-navy">Pacific Horizon Inbound Ltd</span>
-          </div>
-          <div>
-            <span class="text-slate-400 block">Buyer Reference</span>
-            <span id="doc-dmc-ref" class="font-bold text-navy">UK-HERITAGE-2026-09</span>
-          </div>
-          <div>
-            <span class="text-slate-400 block">Commencement Date</span>
-            <span id="doc-dmc-date" class="font-bold text-navy">2026-06-15</span>
-          </div>
-          <div>
-            <span class="text-slate-400 block">Assigned Vehicle</span>
-            <span id="doc-vehicle" class="font-bold text-navy">30-Seater Midi Coach</span>
-          </div>
-        </div>
-
-        <!-- Itinerary & Compliance Summary -->
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-navy mb-2">Confirmed Routing &amp; Operational Compliance</h4>
-          <div id="doc-route-summary" class="p-3.5 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed bg-white">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <!-- Net Financial Table -->
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-navy mb-2">Net Trade Tariff Breakdown</h4>
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200 text-left text-slate-500">
-                <th class="py-2">Description</th>
-                <th class="py-2 text-right">Net Amount</th>
-              </tr>
-            </thead>
-            <tbody id="doc-line-items" class="divide-y divide-slate-100">
-              <!-- Populated dynamically -->
-            </tbody>
-            <tfoot>
-              <tr class="border-t-2 border-navy font-extrabold text-sm text-navy">
-                <td class="py-3">Total Net B2B Payable (Valid 7 Days)</td>
-                <td id="doc-total-amount" class="py-3 text-right">£988.20</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
-        <!-- Contract Terms Footer -->
-        <div class="text-[11px] text-slate-500 border-t border-slate-200 pt-4 flex flex-wrap justify-between gap-2">
-          <span>Terms: 20% B2B allocation deposit upon acceptance; balance 14 days prior to departure.</span>
-          <span id="doc-schedule-status" class="font-semibold text-navy"></span>
-        </div>
-      </div>
-
-      <!-- Modal Bottom Actions (No Print) -->
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3 no-print">
-        <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-navy font-bold text-xs transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-          </svg>
-          Print / Save PDF
+        <button type="button" onclick="loadScenario('stn_edi')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-gold-500/20 text-navy-900 border border-slate-200 transition">
+          Stansted (STN) → York &amp; Highlands → Edinburgh (EDI)
         </button>
-        <button type="button" onclick="confirmReservationRequest()" class="px-5 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-gold font-extrabold text-xs shadow transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-          Lock Vehicle &amp; Submit B2B Reservation
+        <button type="button" onclick="loadScenario('lhr_dub')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-gold-500/20 text-navy-900 border border-slate-200 transition">
+          Heathrow (LHR) → Britain &amp; Ireland → Dublin Drop (DUB)
+        </button>
+        <button type="button" onclick="loadScenario('classic_day')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-gold-500/20 text-navy-900 border border-slate-200 transition">
+          1-Day Windsor, Stonehenge &amp; Bath (LHR Round-Trip)
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: White-Label Operator Settings -->
-  <div id="whitelabel-modal" class="fixed inset-0 z-50 hidden bg-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-navy px-5 py-4 text-white flex items-center justify-between">
-        <h3 class="font-bold text-sm">White-Label Operator Branding</h3>
-        <button type="button" onclick="toggleWhiteLabelModal()" class="text-slate-300 hover:text-white">✕</button>
+  <!-- Main 2-Column B2B Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN (7 Cols): 3-Point Anchor Engine, Fleet & Itinerary Stops -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- SECTION 1: Universal 3-Point Anchor & Open-Jaw Engine -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 mb-5">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Step 1 • Universal 3-Point Anchor Engine</span>
+              <h2 class="font-display text-base sm:text-lg font-extrabold text-navy-900">Home Depot, Pick-Up Hub &amp; Open-Jaw Drop-Off</h2>
+            </div>
+            <span id="trip-type-pill" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+              Open-Jaw Repositioning
+            </span>
+          </div>
+
+          <!-- Home Depot Base Selector (Anchor 1) -->
+          <div class="bg-navy-900/[0.03] border border-slate-200 rounded-2xl p-4 mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-7">
+                <label for="depot-select" class="block text-xs font-extrabold text-navy-900 mb-1">
+                  1. Operator Home Depot Base (Where Coach Starts &amp; Returns)
+                </label>
+                <select id="depot-select" onchange="onDepotChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-navy-900 focus:border-gold-500 focus:outline-none">
+                  <option value="DEPOT_LHR">Feltham / Heathrow West London Depot (TW14)</option>
+                  <option value="DEPOT_LON">Central London Coach Park Base (SW1)</option>
+                  <option value="DEPOT_BHX">Birmingham / Midlands Depot (B26)</option>
+                  <option value="DEPOT_MAN">Manchester / North West Depot (M22)</option>
+                  <option value="DEPOT_EDI">Edinburgh / Central Belt Depot (EH12)</option>
+                  <option value="DEPOT_DUB">Dublin / Finglas Depot (D11)</option>
+                  <option value="DEPOT_CUSTOM">Custom Home Depot Location...</option>
+                </select>
+              </div>
+              <div class="sm:col-span-5">
+                <span class="block text-[11px] font-semibold text-slate-500 mb-1">Calculated Positioning Impact</span>
+                <div id="depot-positioning-summary" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-navy-900 truncate">
+                  Outbound + Return Deadhead Active
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Depot Inputs (Hidden unless Custom Depot selected) -->
+            <div id="custom-depot-fields" class="hidden grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 pt-3 border-t border-slate-200">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Custom Depot Name</label>
+                <input id="custom-depot-name" type="text" value="Slough / M4 Depot" oninput="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-navy-900" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Outbound Deadhead (mi)</label>
+                <input id="custom-depot-out-mi" type="number" min="0" max="600" value="35" oninput="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-navy-900" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Empty Return Miles (mi)</label>
+                <input id="custom-depot-ret-mi" type="number" min="0" max="600" value="180" oninput="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-navy-900" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Pick-Up Hub (Anchor 2) & Drop-Off Hub (Anchor 3) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <!-- Pick-Up Hub -->
+            <div>
+              <label for="pickup-hub" class="block text-xs font-extrabold text-navy-900 mb-1">
+                2. Group Pick-Up Hub / Airport
+              </label>
+              <select id="pickup-hub" onchange="onHubChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-navy-900 focus:border-gold-500 focus:outline-none">
+                <optgroup label="London &amp; South East Airports / Hubs">
+                  <option value="LHR">London Heathrow Airport (LHR)</option>
+                  <option value="LGW">London Gatwick Airport (LGW)</option>
+                  <option value="STN" selected>London Stansted Airport (STN)</option>
+                  <option value="LTN">London Luton Airport (LTN)</option>
+                  <option value="LON">Central London (Victoria / St Pancras / Hotels)</option>
+                  <option value="DOV">Dover / Folkestone Cross-Channel Port</option>
+                </optgroup>
+                <optgroup label="Midlands &amp; Northern England">
+                  <option value="BHX">Birmingham Airport / City (BHX)</option>
+                  <option value="MAN">Manchester Airport / City (MAN)</option>
+                  <option value="LPL">Liverpool John Lennon Airport / Port (LPL)</option>
+                </optgroup>
+                <optgroup label="Scotland">
+                  <option value="EDI">Edinburgh Airport / City (EDI)</option>
+                  <option value="GLA">Glasgow Airport / City (GLA)</option>
+                </optgroup>
+                <optgroup label="Ireland &amp; Northern Ireland">
+                  <option value="DUB">Dublin Airport / Port (DUB)</option>
+                  <option value="BFS">Belfast International / Port (BFS)</option>
+                </optgroup>
+                <optgroup label="Custom Location">
+                  <option value="CUSTOM_PICKUP">Custom Pick-Up Airport / Port / Postcode...</option>
+                </optgroup>
+              </select>
+
+              <!-- Custom Pick-Up Input -->
+              <div id="custom-pickup-box" class="hidden mt-2 space-y-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <input id="custom-pickup-name" type="text" placeholder="e.g. Bristol Airport (BRS) or Southampton Cruise Port" oninput="recalculateAll()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-navy-900" />
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-600">Miles from Depot:</span>
+                  <input id="custom-pickup-miles" type="number" min="0" max="600" value="95" oninput="recalculateAll()" class="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-navy-900" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Final Drop-Off Hub -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="dropoff-hub" class="block text-xs font-extrabold text-navy-900">
+                  3. Final Drop-Off Hub / Airport
+                </label>
+                <button type="button" onclick="syncDropoffToPickup()" class="text-[11px] font-bold text-gold-600 hover:underline">
+                  Same as Pick-Up
+                </button>
+              </div>
+              <select id="dropoff-hub" onchange="onHubChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs sm:text-sm font-bold text-navy-900 focus:border-gold-500 focus:outline-none">
+                <option value="SAME">Same as Pick-Up Hub (Round-Trip)</option>
+                <optgroup label="London &amp; South East Airports / Hubs">
+                  <option value="LHR">London Heathrow Airport (LHR)</option>
+                  <option value="LGW">London Gatwick Airport (LGW)</option>
+                  <option value="STN">London Stansted Airport (STN)</option>
+                  <option value="LTN">London Luton Airport (LTN)</option>
+                  <option value="LON">Central London (Victoria / St Pancras / Hotels)</option>
+                  <option value="DOV">Dover / Folkestone Cross-Channel Port</option>
+                </optgroup>
+                <optgroup label="Midlands &amp; Northern England">
+                  <option value="BHX">Birmingham Airport / City (BHX)</option>
+                  <option value="MAN" selected>Manchester Airport / City (MAN)</option>
+                  <option value="LPL">Liverpool John Lennon Airport / Port (LPL)</option>
+                </optgroup>
+                <optgroup label="Scotland">
+                  <option value="EDI">Edinburgh Airport / City (EDI)</option>
+                  <option value="GLA">Glasgow Airport / City (GLA)</option>
+                </optgroup>
+                <optgroup label="Ireland &amp; Northern Ireland">
+                  <option value="DUB">Dublin Airport / Port (DUB)</option>
+                  <option value="BFS">Belfast International / Port (BFS)</option>
+                </optgroup>
+                <optgroup label="Custom Location">
+                  <option value="CUSTOM_DROPOFF">Custom Drop-Off Airport / Port / Postcode...</option>
+                </optgroup>
+              </select>
+
+              <!-- Custom Drop-Off Input -->
+              <div id="custom-dropoff-box" class="hidden mt-2 space-y-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <input id="custom-dropoff-name" type="text" placeholder="e.g. Newcastle Airport (NCL) or Cork Airport (ORK)" oninput="recalculateAll()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-navy-900" />
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-600">Empty Return Miles to Depot:</span>
+                  <input id="custom-dropoff-miles" type="number" min="0" max="600" value="260" oninput="recalculateAll()" class="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-navy-900" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Drop-Off Time Window (Determines Same-Day vs Overnight Empty Return) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div>
+              <label for="dropoff-window" class="block text-xs font-semibold text-slate-600 mb-1">
+                Final Day Drop-Off Time Window
+              </label>
+              <select id="dropoff-window" onchange="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-navy-900 focus:border-gold-500 focus:outline-none">
+                <option value="MORNING">Morning / Early Afternoon (Before 13:30) — Allows Same-Day Medium Return</option>
+                <option value="AFTERNOON" selected>Afternoon / Evening (After 13:30) — Triggers Overnight if Return &gt; 2.5h</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="pax-count" class="block text-xs font-semibold text-slate-600 mb-1">Group Size (Pax)</label>
+                <input id="pax-count" type="number" min="1" max="53" value="32" oninput="recalculateAll()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-extrabold text-navy-900 focus:border-gold-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="tour-days" class="block text-xs font-semibold text-slate-600 mb-1">Loaded Tour Days</label>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="adjustTourDays(-1)" class="w-8 h-9 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 font-bold text-navy-900">−</button>
+                  <input id="tour-days" type="number" min="1" max="30" value="3" oninput="recalculateAll()" class="w-full text-center rounded-lg border border-slate-300 py-2 text-xs sm:text-sm font-extrabold text-navy-900 focus:border-gold-500 focus:outline-none" />
+                  <button type="button" onclick="adjustTourDays(1)" class="w-8 h-9 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 font-bold text-navy-900">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vehicle Class & Crew Options -->
+          <div class="mt-4 bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Assigned PSV Vehicle Class</span>
+                <span id="vehicle-display-name" class="text-sm font-extrabold text-navy-900">53-Seater Grand Touring Coach</span>
+              </div>
+              <select id="vehicle-class-select" onchange="recalculateAll()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-navy-900 focus:border-gold-500 focus:outline-none">
+                <option value="AUTO">Auto-Size by Group Pax</option>
+                <option value="MINI16">Force 16-Seater Minicoach (£460/d)</option>
+                <option value="MIDI30">Force 30-Seater Midi Coach (£680/d)</option>
+                <option value="COACH53">Force 53-Seater Touring Coach (£890/d)</option>
+              </select>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-navy-900">
+                <input id="double-driver-check" type="checkbox" onchange="recalculateAll()" class="w-4 h-4 rounded accent-navy-900" />
+                <span>2-Driver Relief Crew (+£320/day)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-navy-900">
+                <input id="guide-check" type="checkbox" onchange="recalculateAll()" class="w-4 h-4 rounded accent-navy-900" />
+                <span>Blue Badge Guide (+£280/day)</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: British Isles & Cross-Channel Destinations + Unlimited Custom Stops -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Step 2 • Tour Itinerary &amp; Custom Landmarks</span>
+              <h2 class="font-display text-base sm:text-lg font-extrabold text-navy-900">UK, Ireland &amp; Cross-Channel Stops</h2>
+            </div>
+            <button type="button" onclick="clearStops()" class="text-xs font-bold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition">
+              Clear All Stops
+            </button>
+          </div>
+
+          <!-- Region Filter Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3">
+            <button type="button" onclick="setRegion('ALL')" data-region="ALL" class="reg-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-gold-400 transition">All Regions</button>
+            <button type="button" onclick="setRegion('England')" data-region="England" class="reg-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">England</button>
+            <button type="button" onclick="setRegion('Wales')" data-region="Wales" class="reg-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Wales</button>
+            <button type="button" onclick="setRegion('Scotland')" data-region="Scotland" class="reg-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Scotland</button>
+            <button type="button" onclick="setRegion('Northern Ireland')" data-region="Northern Ireland" class="reg-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">N. Ireland</button>
+            <button type="button" onclick="setRegion('Southern Ireland')" data-region="Southern Ireland" class="reg-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">S. Ireland</button>
+            <button type="button" onclick="setRegion('Cross-Channel')" data-region="Cross-Channel" class="reg-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cross-Channel</button>
+          </div>
+
+          <!-- Search Filter -->
+          <div class="mb-3">
+            <input id="stop-search" type="text" placeholder="Search presets (e.g. Old Trafford, Skye, Dublin, Cliffs of Moher, Bath, Paris)..." oninput="renderPresetPills()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-navy-900 focus:bg-white focus:border-gold-500 focus:outline-none" />
+          </div>
+
+          <!-- Preset Stop Pills -->
+          <div id="preset-pills-container" class="flex flex-wrap gap-2 max-h-52 overflow-y-auto pr-1 mb-5"></div>
+
+          <!-- Unlimited Custom Destination / Stadium / Postcode Builder -->
+          <div class="bg-navy-900/[0.03] border border-gold-500/40 rounded-2xl p-4 mb-5">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-extrabold text-navy-900 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-md bg-gold-500 text-navy-950 flex items-center justify-center font-black">+</span>
+                Add Any Custom Landmark, Stadium, Hotel or Postcode
+              </span>
+              <span class="text-[11px] text-slate-500 hidden sm:inline">Any UK / IE / EU location</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-5">
+                <label for="custom-name" class="block text-[11px] font-semibold text-slate-600 mb-1">Destination / Landmark Name</label>
+                <input id="custom-name" type="text" placeholder="e.g. Anfield Stadium or Glenfiddich Distillery" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-navy-900 focus:border-gold-500 focus:outline-none" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="custom-region" class="block text-[11px] font-semibold text-slate-600 mb-1">Region</label>
+                <select id="custom-region" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-navy-900 focus:border-gold-500 focus:outline-none">
+                  <option value="England">England</option>
+                  <option value="Wales">Wales</option>
+                  <option value="Scotland">Scotland</option>
+                  <option value="Northern Ireland">Northern Ireland</option>
+                  <option value="Southern Ireland">Southern Ireland</option>
+                  <option value="Cross-Channel">Cross-Channel</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="custom-dwell" class="block text-[11px] font-semibold text-slate-600 mb-1">Visit (Hrs)</label>
+                <select id="custom-dwell" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-navy-900 focus:border-gold-500 focus:outline-none">
+                  <option value="1">1.0h</option>
+                  <option value="1.5">1.5h</option>
+                  <option value="2" selected>2.0h</option>
+                  <option value="3">3.0h</option>
+                  <option value="4">4.0h</option>
+                  <option value="6">6.0h</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="custom-miles" class="block text-[11px] font-semibold text-slate-600 mb-1">Leg Miles</label>
+                <input id="custom-miles" type="number" min="1" max="600" value="40" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-navy-900 focus:border-gold-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label for="custom-parking" class="text-[11px] font-semibold text-slate-600">Parking/Fee (£):</label>
+                <input id="custom-parking" type="number" min="0" max="500" value="25" class="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-navy-900" />
+              </div>
+              <button type="button" onclick="addCustomStop()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-xs shadow-xs transition">
+                + Add Custom Stop to Route
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Door-to-Door Operational Route Timeline (Depot -> Pickup -> Tour -> Dropoff -> Depot) -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Complete Depot-to-Depot Operational Timeline</span>
+              <span id="stop-count-label" class="text-xs font-bold text-navy-900">2 Tour Stops</span>
+            </div>
+            <div id="timeline-container" class="space-y-2"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN (5 Cols): Live EC 561/2006 Guardrail + Repositioning & Net B2B Rate Card -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-20">
+
+        <!-- EC 561/2006 & International AETR Compliance Guardrail Card -->
+        <section id="guardrail-card" class="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/90 p-5 shadow-xs transition-all">
+          <div class="flex items-start justify-between gap-3 mb-2.5">
+            <div class="flex items-center gap-2.5">
+              <span id="guardrail-dot" class="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 block">EC 561/2006 • UK PSV &amp; AETR Guardrail</span>
+                <h3 id="guardrail-title" class="font-display text-sm sm:text-base font-extrabold text-emerald-950">Status: GREEN (Compliant)</h3>
+              </div>
+            </div>
+            <span id="drive-avg-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white text-navy-900 border border-slate-200 shrink-0">
+              5.2h drive/day
+            </span>
+          </div>
+
+          <p id="guardrail-message" class="text-xs text-slate-700 leading-relaxed mb-3">
+            Schedule clears statutory 9.0h daily driving and 13.0h duty spreadover limits, including mandatory 45-min rest break after 4.5h wheel time.
+          </p>
+
+          <!-- 3-Anchor Mileage & Repositioning Breakdown Strip -->
+          <div class="grid grid-cols-3 gap-2 text-center bg-white/90 rounded-xl p-2.5 border border-black/5 mb-3">
+            <div>
+              <span class="block text-[10px] font-semibold text-slate-500 uppercase">Loaded Tour</span>
+              <span id="stat-loaded-miles" class="text-xs sm:text-sm font-extrabold text-navy-900">210 mi</span>
+            </div>
+            <div>
+              <span class="block text-[10px] font-semibold text-slate-500 uppercase">Empty Deadhead</span>
+              <span id="stat-deadhead-miles" class="text-xs sm:text-sm font-extrabold text-amber-700">265 mi</span>
+            </div>
+            <div>
+              <span class="block text-[10px] font-semibold text-slate-500 uppercase">Return Days</span>
+              <span id="stat-return-days" class="text-xs sm:text-sm font-extrabold text-navy-900">+1.0 Day</span>
+            </div>
+          </div>
+
+          <!-- International / Ferry / AETR Advisory Pill (Auto-shows when crossing into Ireland or Europe) -->
+          <div id="aetr-advisory-box" class="hidden rounded-xl bg-sky-950 text-sky-100 p-3 text-[11px] leading-relaxed mb-3 border border-sky-700">
+            <strong class="text-gold-400 block mb-0.5">International Cross-Border / Ferry Protocol Active:</strong>
+            <span id="aetr-advisory-text">Drivers must enter country symbol at arrival port, carry 56 days of tachograph records, and use bunk/couchette facilities if taking daily rest on ferry crossings.</span>
+          </div>
+
+          <!-- One-Click Fix Action Bar -->
+          <div id="guardrail-fix-bar" class="hidden flex-wrap gap-2 pt-1">
+            <button type="button" id="btn-apply-rec-days" onclick="applyRecommendedTourDays()" class="flex-1 py-2 px-3 rounded-xl bg-navy-900 text-gold-400 font-bold text-xs hover:bg-navy-800 transition">
+              + Expand Loaded Tour Days
+            </button>
+            <button type="button" onclick="enableReliefDriver()" class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-navy-900 font-bold text-xs hover:bg-slate-50 transition">
+              Add 2nd Driver
+            </button>
+          </div>
+        </section>
+
+        <!-- Confidential B2B Net Tariff Card -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-md overflow-hidden">
+          <div class="bg-navy-900 px-5 py-4 text-white flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-gold-400 block">Confidential B2B Net Tariff</span>
+              <h3 class="font-display text-base font-extrabold">Charter &amp; Repositioning Breakdown</h3>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-slate-300 block">Per Passenger Net</span>
+              <span id="per-pax-display" class="text-sm font-extrabold text-gold-400">£82.40</span>
+            </div>
+          </div>
+
+          <div class="p-5 space-y-3 text-xs sm:text-sm">
+            <!-- Buyer Meta Quick Inputs -->
+            <div class="grid grid-cols-2 gap-2.5 pb-3 border-b border-slate-100">
+              <div>
+                <label for="buyer-name" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Buyer / DMC Name</label>
+                <input id="buyer-name" type="text" value="Pacific Horizon Inbound Ltd" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-navy-900 focus:bg-white focus:border-gold-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="departure-date" class="block text-[10px] font-bold uppercase text-slate-400 mb-1">First Pick-Up Date</label>
+                <input id="departure-date" type="date" value="2026-06-15" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-navy-900 focus:bg-white focus:border-gold-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Itemized Cost Lines -->
+            <div class="flex justify-between items-center text-slate-600">
+              <span id="cost-loaded-label">53-Seater Touring Coach (3 Loaded Days)</span>
+              <span id="cost-loaded-val" class="font-bold text-navy-900">£2,670.00</span>
+            </div>
+
+            <div id="row-reposition-days" class="flex justify-between items-center text-amber-800 bg-amber-50/80 px-2.5 py-1.5 rounded-lg border border-amber-200/70">
+              <span id="cost-reposition-label" class="font-semibold">Empty Return Repositioning (+1.0 Day)</span>
+              <span id="cost-reposition-val" class="font-extrabold">£890.00</span>
+            </div>
+
+            <div class="flex justify-between items-center text-slate-600">
+              <span id="cost-mileage-label">Total Mileage (210 loaded + 265 deadhead mi)</span>
+              <span id="cost-mileage-val" class="font-bold text-navy-900">£546.25</span>
+            </div>
+
+            <div class="flex justify-between items-center text-slate-600">
+              <span id="cost-parking-label">Coach Parking, Airport Staging &amp; ULEZ/CC</span>
+              <span id="cost-parking-val" class="font-bold text-navy-900">£142.00</span>
+            </div>
+
+            <div id="row-ferry-cost" class="hidden justify-between items-center text-sky-900 bg-sky-50 px-2.5 py-1.5 rounded-lg border border-sky-200/70">
+              <span id="cost-ferry-label" class="font-semibold">Irish Sea / Channel Coach Ferry (2×)</span>
+              <span id="cost-ferry-val" class="font-extrabold">£1,040.00</span>
+            </div>
+
+            <div id="row-subsistence-cost" class="hidden justify-between items-center text-slate-600">
+              <span id="cost-subsistence-label">Driver Overnights &amp; Subsistence (3 Nights)</span>
+              <span id="cost-subsistence-val" class="font-bold text-navy-900">£435.00</span>
+            </div>
+
+            <div id="row-extras-cost" class="hidden justify-between items-center text-slate-600">
+              <span id="cost-extras-label">2nd Relief Driver / Guide</span>
+              <span id="cost-extras-val" class="font-bold text-navy-900">£0.00</span>
+            </div>
+
+            <!-- Total Payable -->
+            <div class="border-t-2 border-dashed border-slate-200 pt-3.5 mt-2 flex items-baseline justify-between">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 block">Total Net B2B Payable</span>
+                <span id="total-billed-days-note" class="text-[11px] text-slate-400">4.0 total vehicle commitment days</span>
+              </div>
+              <span id="total-net-display" class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">£4,683.25</span>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="pt-3 space-y-2.5">
+              <button type="button" onclick="openContractModal()" class="w-full py-3.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Generate Formal B2B Quote &amp; Contract
+              </button>
+
+              <button type="button" onclick="copyWhatsAppQuote()" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                Copy Net Summary for WhatsApp / WeChat / Email
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL 1: White-Label Operator Settings -->
+  <div id="operator-modal" class="fixed inset-0 z-50 hidden bg-navy-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="bg-navy-900 px-5 py-4 text-white flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-sm">White-Label Operator Settings</h3>
+        <button type="button" onclick="closeOperatorModal()" class="text-slate-300 hover:text-white text-lg leading-none">✕</button>
       </div>
       <div class="p-5 space-y-4">
-        <p class="text-xs text-slate-500">
-          Preview how this B2B quoting engine appears on your own coach operator domain or inbound DMC portal.
-        </p>
-        <div>
-          <label class="block text-xs font-bold text-navy mb-1">Operator / Brand Display Name</label>
-          <input id="wl-name-input" type="text" value="ApexRoute B2B" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium text-navy focus:border-gold focus:outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-navy mb-1">Operating Base / Tagline</label>
-          <input id="wl-sub-input" type="text" value="UK & Europe Inbound Coach Charter & Itinerary Engine" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium text-navy focus:border-gold focus:outline-none" />
-        </div>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button type="button" onclick="applyQuickBrand('Evershine Transport Ltd', 'PSV Licensed London & Heathrow Coach Operations')" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-gold/20 text-navy transition">
-            Preset: Evershine Transport Ltd
+        <p class="text-xs text-slate-500">Switch between preset operator profiles or brand the entire portal and PDF contract with your own company identity.</p>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="applyOperatorPreset('evershine')" class="p-3 rounded-xl border border-slate-200 hover:border-gold-500 bg-slate-50 text-left transition">
+            <span class="block text-xs font-extrabold text-navy-900">Evershine Transport Ltd</span>
+            <span class="block text-[10px] text-slate-500">Feltham / Heathrow LHR Base</span>
           </button>
-          <button type="button" onclick="applyQuickBrand('Royal Roam Tours B2B', 'Small-Group & Private UK Charter Desk')" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-gold/20 text-navy transition">
-            Preset: Royal Roam Tours
+          <button type="button" onclick="applyOperatorPreset('royalroam')" class="p-3 rounded-xl border border-slate-200 hover:border-gold-500 bg-slate-50 text-left transition">
+            <span class="block text-xs font-extrabold text-navy-900">Royal Roam Tours B2B</span>
+            <span class="block text-[10px] text-slate-500">London &amp; UK Inbound Desk</span>
           </button>
         </div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="toggleWhiteLabelModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600">Cancel</button>
-          <button type="button" onclick="saveWhiteLabelBranding()" class="px-4 py-2 rounded-xl bg-gold text-navy text-xs font-extrabold">Apply Branding</button>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Operator Display Name</label>
+            <input id="op-name-in" type="text" value="ApexRoute B2B" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-navy-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tagline / Licence Subtitle</label>
+            <input id="op-tag-in" type="text" value="Universal UK, Ireland & Europe Coach Charter Engine" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium text-navy-900" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Trade Desk Email</label>
+              <input id="op-email-in" type="email" value="desk@apexrouteb2b.co.uk" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium text-navy-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">24/7 Ops Phone</label>
+              <input id="op-phone-in" type="text" value="+44 (0) 20 8945 7710" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium text-navy-900" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeOperatorModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600">Cancel</button>
+          <button type="button" onclick="saveOperatorSettings()" class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 text-xs font-extrabold">Save Branding</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Formal B2B Quote & Printable Contract -->
+  <div id="contract-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-3xl mx-auto border border-slate-200 shadow-2xl overflow-hidden my-4">
+      <div class="bg-navy-900 px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2 no-print">
+        <span class="text-xs sm:text-sm font-extrabold text-gold-400">Formal B2B Net Quote &amp; Charter Agreement</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-gold-500 text-navy-950 font-extrabold text-xs hover:bg-gold-400 transition">
+            Print / Save PDF
+          </button>
+          <button type="button" onclick="closeContractModal()" class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-bold text-xs hover:bg-white/20">
+            Close ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="printable-contract" class="p-6 sm:p-8 space-y-6 text-slate-800">
+        <!-- Contract Header -->
+        <div class="flex flex-wrap justify-between items-start gap-4 border-b-2 border-navy-900 pb-5">
+          <div>
+            <h2 id="doc-op-title" class="font-display text-xl font-extrabold text-navy-900">ApexRoute B2B</h2>
+            <p id="doc-op-sub" class="text-xs text-slate-500 mt-0.5">Universal UK, Ireland &amp; Europe Coach Charter Engine</p>
+            <p id="doc-op-contact" class="text-xs font-medium text-slate-600 mt-1">desk@apexrouteb2b.co.uk • +44 (0) 20 8945 7710</p>
+          </div>
+          <div class="text-right">
+            <span class="inline-block px-2.5 py-1 rounded bg-navy-900 text-gold-400 text-[10px] font-extrabold uppercase tracking-wider">Net B2B Trade Quote</span>
+            <p id="doc-quote-ref" class="text-sm font-mono font-extrabold text-navy-900 mt-1">Ref: #B2B-9041</p>
+            <p class="text-[11px] text-slate-500">Valid for 7 Calendar Days</p>
+          </div>
+        </div>
+
+        <!-- Key Metadata Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs">
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Prepared For (DMC)</span>
+            <span id="doc-buyer-name" class="font-extrabold text-navy-900">Pacific Horizon Inbound Ltd</span>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Commencement</span>
+            <span id="doc-dep-date" class="font-extrabold text-navy-900">2026-06-15</span>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Vehicle &amp; Group</span>
+            <span id="doc-veh-pax" class="font-extrabold text-navy-900">53-Seater Coach (32 Pax)</span>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Home Depot Base</span>
+            <span id="doc-depot-name" class="font-extrabold text-navy-900">Feltham / Heathrow LHR</span>
+          </div>
+        </div>
+
+        <!-- Anchor & Routing Summary -->
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-2">Confirmed Routing, Anchors &amp; Repositioning</h3>
+          <div id="doc-routing-summary" class="rounded-xl border border-slate-200 p-4 text-xs space-y-2 bg-white"></div>
+        </div>
+
+        <!-- Itemized Tariff Table -->
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900 mb-2">Net Trade Tariff Breakdown</h3>
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-300 text-left text-slate-500">
+                <th class="py-2 font-bold">Charter &amp; Positioning Component</th>
+                <th class="py-2 font-bold text-right">Net Amount</th>
+              </tr>
+            </thead>
+            <tbody id="doc-tariff-body" class="divide-y divide-slate-100"></tbody>
+            <tfoot>
+              <tr class="border-t-2 border-navy-900 font-extrabold text-sm text-navy-900">
+                <td class="py-3">Total Net B2B Payable (<span id="doc-curr">GBP</span>)</td>
+                <td id="doc-total-val" class="py-3 text-right">£4,683.25</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Contract Terms & Sign-Off -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-200 text-[11px] text-slate-600">
+          <div class="space-y-1">
+            <p class="font-bold text-navy-900">Trade Contracting Terms:</p>
+            <p>• 25% non-refundable vehicle allocation deposit upon booking; balance 14 days prior to start.</p>
+            <p>• Empty repositioning days &amp; ferry crossings reflect statutory EC 561/2006 / AETR driver hours.</p>
+            <p>• Passenger travel documents/passports remain the responsibility of the contracting DMC.</p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col justify-between">
+            <span class="font-bold text-navy-900">Buyer / DMC Digital Acceptance:</span>
+            <div class="border-b border-slate-400 my-4"></div>
+            <span class="text-[10px] text-slate-500">Authorized Signature &amp; Company Stamp</span>
+          </div>
         </div>
       </div>
     </div>
@@ -759,613 +730,906 @@
 
   <script>
     // =========================================================================
-    // DATA MODELS: UK & European Hubs, Destinations, Fleet & Currency Rates
+    // 1. MASTER GEOGRAPHY: HOME DEPOTS, AIRPORT/PORT HUBS & ALL DESTINATIONS
     // =========================================================================
-
-    const HUBS = {
-      LHR: { name: 'London Heathrow Airport (LHR)', lat: 51.4700, lng: -0.4543, deadheadMiles: 12, ulezFee: 0, depot: 'Heathrow / Feltham Base' },
-      LGW: { name: 'London Gatwick Airport (LGW)', lat: 51.1537, lng: -0.1821, deadheadMiles: 44, ulezFee: 0, depot: 'South Orbital Depot' },
-      VIC: { name: 'Central London — Victoria Coach Hub', lat: 51.4926, lng: -0.1486, deadheadMiles: 28, ulezFee: 35, depot: 'West London / Heathrow Base' },
-      STP: { name: 'Central London — St Pancras Eurostar', lat: 51.5314, lng: -0.1261, deadheadMiles: 32, ulezFee: 35, depot: 'West London / Heathrow Base' }
+    const DEPOTS = {
+      DEPOT_LHR: { code: 'DEPOT_LHR', name: 'Feltham / Heathrow West London Depot (TW14)', short: 'Feltham / Heathrow LHR', lat: 51.4450, lon: -0.4090, island: 'GB' },
+      DEPOT_LON: { code: 'DEPOT_LON', name: 'Central London Coach Park Base (SW1)', short: 'Central London SW1', lat: 51.4952, lon: -0.1441, island: 'GB' },
+      DEPOT_BHX: { code: 'DEPOT_BHX', name: 'Birmingham / Midlands Depot (B26)', short: 'Birmingham Midlands', lat: 52.4539, lon: -1.7480, island: 'GB' },
+      DEPOT_MAN: { code: 'DEPOT_MAN', name: 'Manchester / North West Depot (M22)', short: 'Manchester North West', lat: 53.3656, lon: -2.2729, island: 'GB' },
+      DEPOT_EDI: { code: 'DEPOT_EDI', name: 'Edinburgh / Central Belt Depot (EH12)', short: 'Edinburgh Central Belt', lat: 55.9500, lon: -3.3725, island: 'GB' },
+      DEPOT_DUB: { code: 'DEPOT_DUB', name: 'Dublin / Finglas Depot (D11)', short: 'Dublin D11', lat: 53.3900, lon: -6.3000, island: 'IE' }
     };
 
-    const DESTINATIONS = [
-      { id: 'windsor', name: 'Windsor Castle', lat: 51.4839, lng: -0.6044, dwellHrs: 2.0, parkingFee: 35, tag: 'Royal', region: 'England', milesFromLondon: 25, parkingNote: 'Coach park booking required; central town access tight' },
-      { id: 'stonehenge', name: 'Stonehenge Visitor Centre', lat: 51.1789, lng: -1.8262, dwellHrs: 1.5, parkingFee: 0, tag: 'UNESCO', region: 'England', milesFromLondon: 90, parkingNote: 'Dedicated visitor coach park; timed entry slots advised' },
-      { id: 'bath', name: 'City of Bath & Roman Baths', lat: 51.3811, lng: -2.3590, dwellHrs: 2.5, parkingFee: 45, tag: 'Heritage', region: 'England', milesFromLondon: 115, parkingNote: 'Strict city-centre coach restrictions; use designated bays/parks' },
-      { id: 'oxford', name: 'Oxford University & Colleges', lat: 51.7520, lng: -1.2577, dwellHrs: 2.0, parkingFee: 40, tag: 'Academic', region: 'England', milesFromLondon: 60, parkingNote: 'Limited drop-off/pick-up; advance coach bay booking essential' },
-      { id: 'cotswolds', name: 'Cotswolds (Bourton-on-the-Water)', lat: 51.8837, lng: -1.7580, dwellHrs: 1.75, parkingFee: 30, tag: 'Villages', region: 'England', milesFromLondon: 95, parkingNote: 'Narrow rural roads & limited coach bays in village centres' },
-      { id: 'stratford', name: 'Stratford-upon-Avon', lat: 52.1917, lng: -1.7083, dwellHrs: 2.0, parkingFee: 32, tag: 'Shakespeare', region: 'England', milesFromLondon: 105, parkingNote: 'Riverside/town coach parking available; allow walking time' },
-      { id: 'cambridge', name: 'Cambridge Backs & Colleges', lat: 52.2053, lng: 0.1218, dwellHrs: 2.25, parkingFee: 38, tag: 'Academic', region: 'England', milesFromLondon: 62, parkingNote: 'Park & ride / designated coach set-down points only' },
-      { id: 'lakedistrict', name: 'Lake District (Windermere)', lat: 54.3795, lng: -2.9061, dwellHrs: 3.0, parkingFee: 40, tag: 'Highlands', region: 'England', milesFromLondon: 270, parkingNote: 'Winding A/B roads; allow buffer for scenic traffic & parking' },
-      { id: 'edinburgh', name: 'Edinburgh Castle & Royal Mile', lat: 55.9486, lng: -3.1999, dwellHrs: 4.0, parkingFee: 55, tag: 'Scotland', region: 'Scotland', milesFromLondon: 400, parkingNote: 'Old Town restrictions; coach drop-off/parking requires planning' },
-      { id: 'dovercalais', name: 'Dover / Calais Cross-Channel Shuttle', lat: 51.1279, lng: 1.3134, dwellHrs: 2.5, parkingFee: 195, tag: 'Europe', region: 'Europe Gateway', milesFromLondon: 78, parkingNote: 'Port check-in buffer, security & ferry/shuttle crossing time' },
-      { id: 'glasgow', name: 'Glasgow City & West End', lat: 55.8642, lng: -4.2518, dwellHrs: 2.5, parkingFee: null, region: 'Scotland', milesFromLondon: 395, parkingNote: 'Urban coach bays; good base for central & western Scotland' },
-      { id: 'loch-lomond-trossachs', name: 'Loch Lomond & The Trossachs', lat: 56.0037, lng: -4.5839, dwellHrs: 3, parkingFee: null, region: 'Scotland', milesFromLondon: 425, parkingNote: 'Scenic lochside roads; check height/width & layby limits' },
-      { id: 'st-andrews', name: 'St Andrews & Fife Coast', lat: 56.3398, lng: -2.7967, dwellHrs: 2.5, parkingFee: null, region: 'Scotland', milesFromLondon: 430, parkingNote: 'Coastal town access; book coach parking ahead in peak season' },
-      { id: 'inverness-loch-ness', name: 'Inverness & Loch Ness', lat: 57.4778, lng: -4.2247, dwellHrs: 4, parkingFee: null, region: 'Scotland', milesFromLondon: 540, parkingNote: 'Highland transit distances; best paired with overnight stay' },
-      { id: 'isle-of-skye', name: 'Isle of Skye (Portree)', lat: 57.4125, lng: -6.1942, dwellHrs: 4, parkingFee: null, region: 'Scotland', milesFromLondon: 630, parkingNote: 'Single-track/winding Highland routes; allow generous transit days' },
-      { id: 'dublin', name: 'Dublin City (Trinity College & Temple Bar)', lat: 53.3438, lng: -6.2546, dwellHrs: 4, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 335, parkingNote: 'Via Holyhead–Dublin ferry (~3h15m–3h30m); city coach limits' },
-      { id: 'galway-connemara', name: 'Galway & Connemara', lat: 53.2707, lng: -9.0568, dwellHrs: 3.5, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 465, parkingNote: 'West coast driving; allow extra time on rural Atlantic roads' },
-      { id: 'cliffs-of-moher', name: 'Cliffs of Moher (Co. Clare)', lat: 52.9715, lng: -9.4309, dwellHrs: 2.5, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 495, parkingNote: 'Dedicated coach parking; advance group booking recommended' },
-      { id: 'killarney-ring-of-kerry', name: 'Killarney & Ring of Kerry', lat: 52.0599, lng: -9.5044, dwellHrs: 4, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 540, parkingNote: 'Narrow scenic coastal/mountain roads; multi-day pacing advised' },
-      { id: 'cork-blarney', name: 'Cork City & Blarney', lat: 51.8985, lng: -8.4756, dwellHrs: 3, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 485, parkingNote: 'Accessible via Rosslare (~3.5–4h ferry) or Dublin overland' },
-      { id: 'kilkenny-rock-of-cashel', name: 'Kilkenny & Rock of Cashel', lat: 52.6541, lng: -7.2448, dwellHrs: 2.5, parkingFee: null, region: 'Republic of Ireland', milesFromLondon: 415, parkingNote: 'Strong inland heritage stop between Dublin/Rosslare and Cork' }
+    const HUBS = {
+      LHR: { code: 'LHR', name: 'London Heathrow Airport (LHR)', lat: 51.4700, lon: -0.4543, island: 'GB', stagingFee: 35, londonZone: false },
+      LGW: { code: 'LGW', name: 'London Gatwick Airport (LGW)', lat: 51.1537, lon: -0.1821, island: 'GB', stagingFee: 35, londonZone: false },
+      STN: { code: 'STN', name: 'London Stansted Airport (STN)', lat: 51.8860, lon: 0.2389, island: 'GB', stagingFee: 35, londonZone: false },
+      LTN: { code: 'LTN', name: 'London Luton Airport (LTN)', lat: 51.8747, lon: -0.3683, island: 'GB', stagingFee: 30, londonZone: false },
+      LON: { code: 'LON', name: 'Central London (Victoria / St Pancras / Hotels)', lat: 51.4952, lon: -0.1441, island: 'GB', stagingFee: 25, londonZone: true },
+      DOV: { code: 'DOV', name: 'Dover / Folkestone Cross-Channel Port', lat: 51.1279, lon: 1.3134, island: 'GB', stagingFee: 20, londonZone: false },
+      BHX: { code: 'BHX', name: 'Birmingham Airport / City (BHX)', lat: 52.4539, lon: -1.7480, island: 'GB', stagingFee: 25, londonZone: false },
+      MAN: { code: 'MAN', name: 'Manchester Airport / City (MAN)', lat: 53.3656, lon: -2.2729, island: 'GB', stagingFee: 30, londonZone: false },
+      LPL: { code: 'LPL', name: 'Liverpool Airport / Ferry Port (LPL)', lat: 53.3336, lon: -2.8497, island: 'GB', stagingFee: 25, londonZone: false },
+      EDI: { code: 'EDI', name: 'Edinburgh Airport / City (EDI)', lat: 55.9500, lon: -3.3725, island: 'GB', stagingFee: 30, londonZone: false },
+      GLA: { code: 'GLA', name: 'Glasgow Airport / City (GLA)', lat: 55.8719, lon: -4.4331, island: 'GB', stagingFee: 25, londonZone: false },
+      DUB: { code: 'DUB', name: 'Dublin Airport / Port (DUB)', lat: 53.4264, lon: -6.2499, island: 'IE', stagingFee: 35, londonZone: false },
+      BFS: { code: 'BFS', name: 'Belfast International / Port (BFS)', lat: 54.6575, lon: -6.2158, island: 'IE', stagingFee: 25, londonZone: false }
+    };
+
+    const PRESET_DESTINATIONS = [
+      // --- ENGLAND ---
+      { id: 'london-central', name: 'Central London Sightseeing (Westminster & Tower)', region: 'England', dwellHours: 3.5, lat: 51.5007, lon: -0.1246, parkingFeeGBP: 55, parkingNote: 'ULEZ/Congestion Zone; TfL designated coach bays only', island: 'GB' },
+      { id: 'windsor', name: 'Windsor Castle', region: 'England', dwellHours: 2.0, lat: 51.4839, lon: -0.6044, parkingFeeGBP: 35, parkingNote: 'Coach park booking required; central town access tight', island: 'GB' },
+      { id: 'stonehenge', name: 'Stonehenge Visitor Centre', region: 'England', dwellHours: 1.5, lat: 51.1789, lon: -1.8262, parkingFeeGBP: 0, parkingNote: 'Dedicated visitor coach park; timed group entry', island: 'GB' },
+      { id: 'salisbury', name: 'Salisbury Cathedral', region: 'England', dwellHours: 1.5, lat: 51.0649, lon: -1.7976, parkingFeeGBP: 25, parkingNote: 'Designated city coach parking; pairs with Stonehenge', island: 'GB' },
+      { id: 'bath', name: 'City of Bath & Roman Baths', region: 'England', dwellHours: 2.5, lat: 51.3811, lon: -2.3590, parkingFeeGBP: 42, parkingNote: 'Strict city-centre coach limits; use Riverside/Odd Down bays', island: 'GB' },
+      { id: 'oxford', name: 'Oxford University & Colleges', region: 'England', dwellHours: 2.0, lat: 51.7520, lon: -1.2577, parkingFeeGBP: 38, parkingNote: 'Advance coach bay booking essential for city drop-off', island: 'GB' },
+      { id: 'blenheim', name: 'Blenheim Palace (Woodstock)', region: 'England', dwellHours: 2.5, lat: 51.8419, lon: -1.3615, parkingFeeGBP: 0, parkingNote: 'Dedicated estate coach parking; pairs with Oxford', island: 'GB' },
+      { id: 'cotswolds', name: 'Cotswolds (Bourton-on-the-Water)', region: 'England', dwellHours: 2.0, lat: 51.8837, lon: -1.7580, parkingFeeGBP: 30, parkingNote: 'Narrow village lanes; pre-booked coach bays required', island: 'GB' },
+      { id: 'stratford', name: 'Stratford-upon-Avon', region: 'England', dwellHours: 2.0, lat: 52.1917, lon: -1.7083, parkingFeeGBP: 28, parkingNote: 'Riverside coach parking; allow 10-min walk to town', island: 'GB' },
+      { id: 'warwick', name: 'Warwick Castle', region: 'England', dwellHours: 2.5, lat: 52.2795, lon: -1.5852, parkingFeeGBP: 0, parkingNote: 'Dedicated castle coach park; pairs with Stratford', island: 'GB' },
+      { id: 'cambridge', name: 'Cambridge Backs & Colleges', region: 'England', dwellHours: 2.25, lat: 52.2053, lon: 0.1218, parkingFeeGBP: 36, parkingNote: 'Designated set-down & Park-and-Ride coach layover', island: 'GB' },
+      { id: 'canterbury', name: 'Canterbury Cathedral & White Cliffs', region: 'England', dwellHours: 3.0, lat: 51.2798, lon: 1.0830, parkingFeeGBP: 34, parkingNote: 'Pre-booked Canterbury coach park + Dover cliff buffer', island: 'GB' },
+      { id: 'brighton', name: 'Brighton & Seven Sisters Cliffs', region: 'England', dwellHours: 3.0, lat: 50.8195, lon: -0.1363, parkingFeeGBP: 35, parkingNote: 'Madeira Drive seafront coach parking bays', island: 'GB' },
+      { id: 'york', name: 'York Minster & The Shambles', region: 'England', dwellHours: 3.0, lat: 53.9623, lon: -1.0819, parkingFeeGBP: 35, parkingNote: 'Walled city restrictions; Union Terrace coach park', island: 'GB' },
+      { id: 'old-trafford', name: 'Manchester United (Old Trafford Stadium Tour)', region: 'England', dwellHours: 2.5, lat: 53.4631, lon: -2.2913, parkingFeeGBP: 25, parkingNote: 'Dedicated stadium coach park on non-matchdays; check matchday closures', island: 'GB' },
+      { id: 'liverpool', name: 'Liverpool (Albert Dock & Beatles)', region: 'England', dwellHours: 3.0, lat: 53.4005, lon: -2.9916, parkingFeeGBP: 30, parkingNote: 'Waterfront coach bays; gateway for Irish Sea ferries', island: 'GB' },
+      { id: 'lake-district', name: 'Lake District (Windermere)', region: 'England', dwellHours: 3.0, lat: 54.3795, lon: -2.9061, parkingFeeGBP: 32, parkingNote: 'Winding A/B roads; allow scenic traffic buffer', island: 'GB' },
+
+      // --- WALES ---
+      { id: 'cardiff', name: 'Cardiff Castle & Cardiff Bay', region: 'Wales', dwellHours: 2.5, lat: 51.4822, lon: -3.1812, parkingFeeGBP: 28, parkingNote: 'Sophia Gardens / civic centre coach bays via M4', island: 'GB' },
+      { id: 'snowdonia', name: 'Eryri (Snowdonia) & Conwy Castle', region: 'Wales', dwellHours: 3.5, lat: 53.2804, lon: -3.8257, parkingFeeGBP: 25, parkingNote: 'Mountain pass gradients; en route to Holyhead port', island: 'GB' },
+
+      // --- SCOTLAND ---
+      { id: 'edinburgh', name: 'Edinburgh Castle & Royal Mile', region: 'Scotland', dwellHours: 4.0, lat: 55.9486, lon: -3.1999, parkingFeeGBP: 45, parkingNote: 'Old Town coach restrictions; Regent Road / Johnston Terrace bays', island: 'GB' },
+      { id: 'glasgow', name: 'Glasgow City & West End', region: 'Scotland', dwellHours: 2.5, lat: 55.8642, lon: -4.2518, parkingFeeGBP: 30, parkingNote: 'Urban coach bays; central hub for western Highlands', island: 'GB' },
+      { id: 'loch-lomond', name: 'Loch Lomond & The Trossachs', region: 'Scotland', dwellHours: 3.0, lat: 56.0777, lon: -4.6331, parkingFeeGBP: 20, parkingNote: 'Scenic lochside A82; check layby & height clearances', island: 'GB' },
+      { id: 'st-andrews', name: 'St Andrews & Fife Coast', region: 'Scotland', dwellHours: 2.5, lat: 56.3398, lon: -2.7967, parkingFeeGBP: 25, parkingNote: 'Coastal town access; pre-book peak golf season bays', island: 'GB' },
+      { id: 'inverness', name: 'Inverness & Loch Ness', region: 'Scotland', dwellHours: 4.0, lat: 57.4778, lon: -4.2247, parkingFeeGBP: 25, parkingNote: 'Highland A9 transit; recommended with overnight stay', island: 'GB' },
+      { id: 'isle-of-skye', name: 'Isle of Skye (Portree)', region: 'Scotland', dwellHours: 4.0, lat: 57.4125, lon: -6.1960, parkingFeeGBP: 20, parkingNote: 'Single-track Highland roads; allow full transit day', island: 'GB' },
+
+      // --- NORTHERN IRELAND ---
+      { id: 'belfast', name: 'Belfast City & Titanic Belfast', region: 'Northern Ireland', dwellHours: 3.5, lat: 54.6081, lon: -5.9099, parkingFeeGBP: 30, parkingNote: 'Titanic Quarter coach bays; Cairnryan/Liverpool ferry link', island: 'IE' },
+      { id: 'giants-causeway', name: "Giant's Causeway & Antrim Coast", region: 'Northern Ireland', dwellHours: 3.0, lat: 55.2408, lon: -6.5116, parkingFeeGBP: 25, parkingNote: 'Dedicated visitor centre coach park; coastal road pacing', island: 'IE' },
+
+      // --- SOUTHERN IRELAND (REPUBLIC OF IRELAND) ---
+      { id: 'dublin', name: 'Dublin City (Trinity College & Temple Bar)', region: 'Southern Ireland', dwellHours: 4.0, lat: 53.3438, lon: -6.2546, parkingFeeGBP: 45, parkingNote: 'Holyhead–Dublin ferry link (~3h30m); city-centre coach zones', island: 'IE' },
+      { id: 'galway', name: 'Galway & Connemara', region: 'Southern Ireland', dwellHours: 3.5, lat: 53.2707, lon: -9.0568, parkingFeeGBP: 30, parkingNote: 'Atlantic coast roads; allow buffer on rural Connemara loop', island: 'IE' },
+      { id: 'cliffs-of-moher', name: 'Cliffs of Moher (Co. Clare)', region: 'Southern Ireland', dwellHours: 2.5, lat: 52.9715, lon: -9.4309, parkingFeeGBP: 35, parkingNote: 'Dedicated coach park; advance group slot booking required', island: 'IE' },
+      { id: 'killarney', name: 'Killarney & Ring of Kerry', region: 'Southern Ireland', dwellHours: 4.0, lat: 52.0599, lon: -9.5044, parkingFeeGBP: 30, parkingNote: 'Anti-clockwise Ring of Kerry coach direction rule enforced', island: 'IE' },
+      { id: 'cork', name: 'Cork City & Blarney Castle', region: 'Southern Ireland', dwellHours: 3.0, lat: 51.9291, lon: -8.5709, parkingFeeGBP: 28, parkingNote: 'Accessible via Rosslare ferry or Dublin M8 corridor', island: 'IE' },
+      { id: 'kilkenny', name: 'Kilkenny & Rock of Cashel', region: 'Southern Ireland', dwellHours: 2.5, lat: 52.6541, lon: -7.2448, parkingFeeGBP: 22, parkingNote: 'Prime inland heritage stop between Dublin/Rosslare & Cork', island: 'IE' },
+
+      // --- CROSS-CHANNEL EUROPE ---
+      { id: 'dover-calais', name: 'Dover / Calais Cross-Channel Shuttle', region: 'Cross-Channel', dwellHours: 2.5, lat: 51.1279, lon: 1.3134, parkingFeeGBP: 0, parkingNote: 'Includes port security check-in & Eurotunnel/ferry crossing', island: 'EU' },
+      { id: 'paris', name: 'Paris City & Eiffel Tower', region: 'Cross-Channel', dwellHours: 5.0, lat: 48.8584, lon: 2.2945, parkingFeeGBP: 85, parkingNote: 'Crit’Air vignette & Paris Pass Autocar coach parking required', island: 'EU' },
+      { id: 'bruges', name: 'Bruges Historic Centre', region: 'Cross-Channel', dwellHours: 3.5, lat: 51.2093, lon: 3.2247, parkingFeeGBP: 48, parkingNote: 'Mandatory Kanaaleiland coach park outside historic ring', island: 'EU' }
     ];
 
-    const FLEET_TIERS = [
-      {
-        maxPax: 16,
-        name: '16-Seater Executive Minicoach',
-        shortName: '16-Seater Minicoach',
-        dayRate: 460,
-        perMile: 0.65,
-        specs: 'Mercedes Sprinter Euro VI • Extended Luggage Boot • Village Lane Access'
-      },
-      {
-        maxPax: 30,
-        name: '30-Seater Executive Midi Coach',
-        shortName: '30-Seater Midi Coach',
-        dayRate: 680,
-        perMile: 0.90,
-        specs: 'Euro VI ULEZ Compliant • Underfloor Luggage Hold • PA & Climate Control'
-      },
-      {
-        maxPax: 53,
-        name: '53-Seater Grand Touring Coach',
-        shortName: '53-Seater Touring Coach',
-        dayRate: 890,
-        perMile: 1.15,
-        specs: 'Onboard WC/Washroom • Server & Dual Monitors • Continental Spec'
-      }
-    ];
+    const VEHICLES = {
+      MINI16: { key: 'MINI16', name: '16-Seater Executive Minicoach', short: '16-Seater Minicoach', maxPax: 16, dayRate: 460, perMile: 0.75, ferryFee: 240 },
+      MIDI30: { key: 'MIDI30', name: '30-Seater Executive Midi Coach', short: '30-Seater Midi Coach', maxPax: 30, dayRate: 680, perMile: 0.90, ferryFee: 380 },
+      COACH53: { key: 'COACH53', name: '53-Seater Grand Touring Coach', short: '53-Seater Touring Coach', maxPax: 53, dayRate: 890, perMile: 1.15, ferryFee: 520 }
+    };
 
-    const CURRENCY_CONFIG = {
+    const CURRENCIES = {
       GBP: { symbol: '£', rate: 1.00 },
       USD: { symbol: '$', rate: 1.28 },
       EUR: { symbol: '€', rate: 1.18 }
     };
 
     // =========================================================================
-    // APPLICATION STATE
+    // 2. APPLICATION STATE
     // =========================================================================
     let state = {
       currency: 'GBP',
-      days: 1,
-      selectedStopIds: ['windsor', 'stonehenge', 'bath'],
+      region: 'ALL',
       quoteRef: 'B2B-' + Math.floor(1000 + Math.random() * 9000),
-      lastCalculation: null
+      stops: [
+        { ...PRESET_DESTINATIONS.find(d => d.id === 'old-trafford'), isCustom: false },
+        { ...PRESET_DESTINATIONS.find(d => d.id === 'lake-district'), isCustom: false }
+      ],
+      recommendedTourDays: 3,
+      snapshot: null
     };
 
     // =========================================================================
-    // INITIALIZATION
+    // 3. INITIALIZATION & UI HELPERS
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('quote-ref-badge').textContent = '#' + state.quoteRef;
-      document.getElementById('doc-quote-id').textContent = 'Ref: #' + state.quoteRef;
-      renderDestinationPills();
+      renderPresetPills();
       recalculateAll();
     });
 
-    // =========================================================================
-    // HELPER FUNCTIONS: Distance, Formatting & Toast Alerts
-    // =========================================================================
-    function haversineRoadMiles(lat1, lon1, lat2, lon2) {
-      const R = 3958.8; // Earth radius in miles
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const straightMiles = R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-      // Apply 1.24x UK motorway/A-road winding factor
-      return Math.round(straightMiles * 1.24);
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
-    function formatMoney(gbpAmount) {
-      const cfg = CURRENCY_CONFIG[state.currency];
-      const converted = gbpAmount * cfg.rate;
-      return cfg.symbol + converted.toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
+    function formatMoney(gbp) {
+      const c = CURRENCIES[state.currency];
+      return c.symbol + (gbp * c.rate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const colors = type === 'error'
-        ? 'bg-rose-900 text-white border-rose-500'
-        : 'bg-navy text-white border-gold';
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border ${colors} shadow-xl text-xs font-semibold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold"></span><span>${message}</span>`;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
-
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
-
-    // =========================================================================
-    // UI INTERACTION HANDLERS
-    // =========================================================================
     function setCurrency(curr) {
       state.currency = curr;
-      document.querySelectorAll('.curr-btn').forEach(btn => {
-        btn.classList.remove('bg-gold', 'text-navy');
-        btn.classList.add('text-slate-300');
+      ['GBP', 'USD', 'EUR'].forEach(code => {
+        const btn = document.getElementById('btn-curr-' + code);
+        btn.className = code === curr
+          ? 'px-2.5 py-1.5 rounded-lg bg-gold-500 text-navy-950 transition'
+          : 'px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition';
       });
-      const activeBtn = document.getElementById('curr-' + curr);
-      activeBtn.classList.add('bg-gold', 'text-navy');
-      activeBtn.classList.remove('text-slate-300');
       recalculateAll();
     }
 
-    function adjustDays(delta) {
-      state.days = Math.max(1, Math.min(14, state.days + delta));
+    function setRegion(reg) {
+      state.region = reg;
+      document.querySelectorAll('.reg-btn').forEach(btn => {
+        btn.className = btn.dataset.region === reg
+          ? 'reg-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-gold-400 transition'
+          : 'reg-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+      renderPresetPills();
+    }
+
+    function onDepotChange() {
+      const val = document.getElementById('depot-select').value;
+      const customBox = document.getElementById('custom-depot-fields');
+      if (val === 'DEPOT_CUSTOM') {
+        customBox.classList.remove('hidden');
+        customBox.classList.add('grid');
+      } else {
+        customBox.classList.add('hidden');
+        customBox.classList.remove('grid');
+      }
       recalculateAll();
     }
 
-    function addStop(stopId) {
-      if (state.selectedStopIds.length >= 8) {
-        showToast('Maximum 8 itinerary stops per charter quote.', 'error');
+    function onHubChange() {
+      const pVal = document.getElementById('pickup-hub').value;
+      const dVal = document.getElementById('dropoff-hub').value;
+      document.getElementById('custom-pickup-box').classList.toggle('hidden', pVal !== 'CUSTOM_PICKUP');
+      document.getElementById('custom-dropoff-box').classList.toggle('hidden', dVal !== 'CUSTOM_DROPOFF');
+      recalculateAll();
+    }
+
+    function syncDropoffToPickup() {
+      document.getElementById('dropoff-hub').value = 'SAME';
+      onHubChange();
+      showToast('Drop-off set to match Pick-Up Hub (Round-Trip).');
+    }
+
+    function adjustTourDays(delta) {
+      const inp = document.getElementById('tour-days');
+      const v = parseInt(inp.value, 10) || 1;
+      inp.value = Math.max(1, Math.min(30, v + delta));
+      recalculateAll();
+    }
+
+    function applyRecommendedTourDays() {
+      document.getElementById('tour-days').value = state.recommendedTourDays;
+      recalculateAll();
+      showToast(`Loaded tour duration updated to ${state.recommendedTourDays} day(s).`);
+    }
+
+    function enableReliefDriver() {
+      document.getElementById('double-driver-check').checked = true;
+      recalculateAll();
+      showToast('2-Driver Relief Crew enabled.');
+    }
+
+    function loadScenario(key) {
+      document.getElementById('depot-select').value = 'DEPOT_LHR';
+      onDepotChange();
+      document.getElementById('double-driver-check').checked = false;
+
+      if (key === 'stn_man') {
+        document.getElementById('pickup-hub').value = 'STN';
+        document.getElementById('dropoff-hub').value = 'MAN';
+        document.getElementById('dropoff-window').value = 'AFTERNOON';
+        document.getElementById('pax-count').value = 32;
+        document.getElementById('tour-days').value = 3;
+        state.stops = ['old-trafford', 'lake-district'].map(id => ({ ...PRESET_DESTINATIONS.find(d => d.id === id), isCustom: false }));
+      } else if (key === 'stn_edi') {
+        document.getElementById('pickup-hub').value = 'STN';
+        document.getElementById('dropoff-hub').value = 'EDI';
+        document.getElementById('dropoff-window').value = 'AFTERNOON';
+        document.getElementById('pax-count').value = 26;
+        document.getElementById('tour-days').value = 5;
+        state.stops = ['cambridge', 'york', 'edinburgh', 'loch-lomond'].map(id => ({ ...PRESET_DESTINATIONS.find(d => d.id === id), isCustom: false }));
+      } else if (key === 'lhr_dub') {
+        document.getElementById('pickup-hub').value = 'LHR';
+        document.getElementById('dropoff-hub').value = 'DUB';
+        document.getElementById('dropoff-window').value = 'AFTERNOON';
+        document.getElementById('pax-count').value = 28;
+        document.getElementById('tour-days').value = 8;
+        state.stops = ['oxford', 'stratford', 'snowdonia', 'dublin', 'cliffs-of-moher', 'killarney'].map(id => ({ ...PRESET_DESTINATIONS.find(d => d.id === id), isCustom: false }));
+      } else if (key === 'classic_day') {
+        document.getElementById('pickup-hub').value = 'LHR';
+        document.getElementById('dropoff-hub').value = 'SAME';
+        document.getElementById('dropoff-window').value = 'AFTERNOON';
+        document.getElementById('pax-count').value = 24;
+        document.getElementById('tour-days').value = 1;
+        state.stops = ['windsor', 'stonehenge', 'bath'].map(id => ({ ...PRESET_DESTINATIONS.find(d => d.id === id), isCustom: false }));
+      }
+      onHubChange();
+      showToast('Loaded open-jaw scenario & recalculated repositioning.');
+    }
+
+    // =========================================================================
+    // 4. PRESET & CUSTOM STOP MANAGEMENT
+    // =========================================================================
+    function renderPresetPills() {
+      const q = (document.getElementById('stop-search').value || '').toLowerCase().trim();
+      const box = document.getElementById('preset-pills-container');
+      const items = PRESET_DESTINATIONS.filter(d => {
+        const regOk = state.region === 'ALL' || d.region === state.region;
+        const qOk = !q || d.name.toLowerCase().includes(q) || d.region.toLowerCase().includes(q);
+        return regOk && qOk;
+      });
+
+      if (!items.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400 italic py-1.5">No preset matched — add any custom stadium, hotel or postcode right below.</p>`;
         return;
       }
-      state.selectedStopIds.push(stopId);
-      recalculateAll();
-    }
 
-    function removeStop(index) {
-      state.selectedStopIds.splice(index, 1);
-      recalculateAll();
-    }
-
-    function moveStop(index, direction) {
-      const newIndex = index + direction;
-      if (newIndex < 0 || newIndex >= state.selectedStopIds.length) return;
-      const temp = state.selectedStopIds[index];
-      state.selectedStopIds[index] = state.selectedStopIds[newIndex];
-      state.selectedStopIds[newIndex] = temp;
-      recalculateAll();
-    }
-
-    function clearStops() {
-      state.selectedStopIds = [];
-      recalculateAll();
-      showToast('All itinerary stops cleared.');
-    }
-
-    function loadPreset(presetKey) {
-      if (presetKey === 'classic_day') {
-        document.getElementById('pickup-hub').value = 'LHR';
-        document.getElementById('dropoff-hub').value = 'SAME';
-        document.getElementById('pax-count').value = 24;
-        document.getElementById('double-driver-toggle').checked = false;
-        document.getElementById('guide-toggle').checked = false;
-        state.days = 1;
-        state.selectedStopIds = ['windsor', 'stonehenge', 'bath'];
-        showToast('Loaded: Classic West Country Day (24 Pax)');
-      } else if (presetKey === 'amber_push') {
-        document.getElementById('pickup-hub').value = 'VIC';
-        document.getElementById('dropoff-hub').value = 'SAME';
-        document.getElementById('pax-count').value = 14;
-        document.getElementById('double-driver-toggle').checked = false;
-        document.getElementById('guide-toggle').checked = true;
-        state.days = 1;
-        state.selectedStopIds = ['oxford', 'cotswolds', 'stratford'];
-        showToast('Loaded: Extended Cotswolds & Oxford Day (Amber Check)');
-      } else if (presetKey === 'red_breach') {
-        document.getElementById('pickup-hub').value = 'LHR';
-        document.getElementById('dropoff-hub').value = 'SAME';
-        document.getElementById('pax-count').value = 42;
-        document.getElementById('double-driver-toggle').checked = false;
-        document.getElementById('guide-toggle').checked = false;
-        state.days = 1;
-        state.selectedStopIds = ['lakedistrict'];
-        showToast('Loaded: Single-Day Lake District (Triggers EC 561/2006 Alert)', 'error');
-      }
-      recalculateAll();
-    }
-
-    function renderDestinationPills() {
-      const container = document.getElementById('destination-pills');
-      container.innerHTML = DESTINATIONS.map(dest => `
-        <button type="button" onclick="addStop('${dest.id}')"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-gold/15 hover:border-gold text-xs font-semibold text-navy transition">
-          <span class="text-gold-dark font-bold">+</span>
-          <span>${dest.name}</span>
-          <span class="text-[10px] text-slate-400 font-normal">(${dest.region} · ${dest.dwellHrs}h)</span>
+      box.innerHTML = items.map(d => `
+        <button type="button" onclick="addPreset('${d.id}')"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-gold-500/15 hover:border-gold-500 text-xs font-semibold text-navy-900 transition text-left">
+          <span class="text-gold-600 font-extrabold">+</span>
+          <span>${d.name}</span>
+          <span class="text-[10px] text-slate-400">(${d.dwellHours}h)</span>
         </button>
       `).join('');
     }
 
+    function addPreset(id) {
+      const item = PRESET_DESTINATIONS.find(d => d.id === id);
+      if (!item) return;
+      state.stops.push({ ...item, isCustom: false });
+      recalculateAll();
+      showToast(`Added ${item.name}`);
+    }
+
+    function addCustomStop() {
+      const nameEl = document.getElementById('custom-name');
+      const name = nameEl.value.trim();
+      if (!name) {
+        showToast('Enter a destination, stadium, or postcode first.');
+        nameEl.focus();
+        return;
+      }
+      const region = document.getElementById('custom-region').value;
+      const dwellHours = parseFloat(document.getElementById('custom-dwell').value) || 2.0;
+      const customMiles = Math.max(1, parseFloat(document.getElementById('custom-miles').value) || 40);
+      const parkingFeeGBP = Math.max(0, parseFloat(document.getElementById('custom-parking').value) || 0);
+      const island = (region === 'Northern Ireland' || region === 'Southern Ireland') ? 'IE' : (region === 'Cross-Channel' ? 'EU' : 'GB');
+
+      state.stops.push({
+        id: 'cust-' + Date.now(),
+        name,
+        region,
+        dwellHours,
+        customMiles,
+        parkingFeeGBP,
+        parkingNote: `Custom stop (${region}) • Pre-verify local coach bay & access`,
+        island,
+        isCustom: true
+      });
+      nameEl.value = '';
+      recalculateAll();
+      showToast(`Added custom stop: ${name}`);
+    }
+
+    function moveStop(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.stops.length) return;
+      const tmp = state.stops[idx];
+      state.stops[idx] = state.stops[target];
+      state.stops[target] = tmp;
+      recalculateAll();
+    }
+
+    function removeStop(idx) {
+      state.stops.splice(idx, 1);
+      recalculateAll();
+    }
+
+    function clearStops() {
+      state.stops = [];
+      recalculateAll();
+      showToast('All stops cleared.');
+    }
+
     // =========================================================================
-    // CORE ENGINE: Route Distance, EC 561/2006 Drivers' Hours & Net Rate Card
+    // 5. GEO-DISTANCE, 3-POINT REPOSITIONING & EC 561/2006 ENGINE
     // =========================================================================
+    function haversineRoadMiles(lat1, lon1, lat2, lon2) {
+      const R = 3958.8;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      const straight = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(straight * 1.24); // 1.24 UK/Ireland winding road multiplier
+    }
+
+    function resolveAnchorPoint(type) {
+      if (type === 'DEPOT') {
+        const key = document.getElementById('depot-select').value;
+        if (key === 'DEPOT_CUSTOM') {
+          return {
+            code: 'CUSTOM',
+            name: document.getElementById('custom-depot-name').value.trim() || 'Custom Operator Depot',
+            short: document.getElementById('custom-depot-name').value.trim() || 'Custom Depot',
+            isCustom: true,
+            outMiles: Math.max(0, parseFloat(document.getElementById('custom-depot-out-mi').value) || 0),
+            retMiles: Math.max(0, parseFloat(document.getElementById('custom-depot-ret-mi').value) || 0),
+            island: 'GB'
+          };
+        }
+        return { ...DEPOTS[key], isCustom: false };
+      }
+
+      if (type === 'PICKUP') {
+        const key = document.getElementById('pickup-hub').value;
+        if (key === 'CUSTOM_PICKUP') {
+          return {
+            code: 'CUST-PU',
+            name: document.getElementById('custom-pickup-name').value.trim() || 'Custom Pick-Up Location',
+            isCustom: true,
+            manualDepotMiles: Math.max(0, parseFloat(document.getElementById('custom-pickup-miles').value) || 0),
+            lat: 51.50, lon: -0.15, island: 'GB', stagingFee: 30, londonZone: false
+          };
+        }
+        return { ...HUBS[key], isCustom: false };
+      }
+
+      if (type === 'DROPOFF') {
+        const rawKey = document.getElementById('dropoff-hub').value;
+        if (rawKey === 'SAME') return { sameAsPickup: true };
+        if (rawKey === 'CUSTOM_DROPOFF') {
+          return {
+            sameAsPickup: false,
+            code: 'CUST-DO',
+            name: document.getElementById('custom-dropoff-name').value.trim() || 'Custom Drop-Off Location',
+            isCustom: true,
+            manualDepotMiles: Math.max(0, parseFloat(document.getElementById('custom-dropoff-miles').value) || 0),
+            lat: 53.40, lon: -2.20, island: 'GB', stagingFee: 30, londonZone: false
+          };
+        }
+        return { ...HUBS[rawKey], sameAsPickup: false, isCustom: false };
+      }
+    }
+
     function recalculateAll() {
-      const pickupKey = document.getElementById('pickup-hub').value;
-      const dropoffKey = document.getElementById('dropoff-hub').value;
-      const pax = parseInt(document.getElementById('pax-count').value, 10);
-      const doubleDriver = document.getElementById('double-driver-toggle').checked;
-      const hasGuide = document.getElementById('guide-toggle').checked;
+      const pax = Math.max(1, Math.min(53, parseInt(document.getElementById('pax-count').value, 10) || 1));
+      const tourDays = Math.max(1, Math.min(30, parseInt(document.getElementById('tour-days').value, 10) || 1));
+      const dropoffWindow = document.getElementById('dropoff-window').value;
+      const vehOverride = document.getElementById('vehicle-class-select').value;
+      const doubleDriver = document.getElementById('double-driver-check').checked;
+      const hasGuide = document.getElementById('guide-check').checked;
 
-      const startHub = HUBS[pickupKey];
-      const endHub = dropoffKey === 'SAME' ? startHub : HUBS[dropoffKey];
+      // Resolve Vehicle Tier
+      let vehicle;
+      if (vehOverride !== 'AUTO' && VEHICLES[vehOverride]) {
+        vehicle = VEHICLES[vehOverride];
+      } else if (pax <= 16) {
+        vehicle = VEHICLES.MINI16;
+      } else if (pax <= 30) {
+        vehicle = VEHICLES.MIDI30;
+      } else {
+        vehicle = VEHICLES.COACH53;
+      }
+      document.getElementById('vehicle-display-name').textContent = vehicle.name;
 
-      // 1. Update Pax & Duration UI Labels
-      document.getElementById('pax-display').textContent = `${pax} Pax`;
-      document.getElementById('days-display').textContent = `${state.days} ${state.days === 1 ? 'Day' : 'Days'}`;
-      document.getElementById('duration-type-label').textContent = state.days === 1 ? 'Single-Day Excursion' : `Multi-Day Charter (${state.days - 1} Night${state.days - 1 > 1 ? 's' : ''})`;
-      document.getElementById('depot-badge').textContent = `Base: ${startHub.depot}`;
+      // Resolve 3-Point Anchors
+      const depot = resolveAnchorPoint('DEPOT');
+      const pickup = resolveAnchorPoint('PICKUP');
+      const dropoffRaw = resolveAnchorPoint('DROPOFF');
+      const dropoff = dropoffRaw.sameAsPickup ? { ...pickup, isRoundTrip: true } : { ...dropoffRaw, isRoundTrip: false };
 
-      // 2. Auto-Assign Vehicle Class
-      const vehicle = FLEET_TIERS.find(v => pax <= v.maxPax) || FLEET_TIERS[FLEET_TIERS.length - 1];
-      document.getElementById('assigned-vehicle-name').textContent = vehicle.name;
-      document.getElementById('assigned-vehicle-specs').textContent = vehicle.specs;
-      document.getElementById('vehicle-base-rate-badge').textContent = `${formatMoney(vehicle.dayRate)} / day`;
+      // 1. OUTBOUND DEADHEAD (Home Depot -> Group Pick-Up Hub)
+      let outboundDeadheadMiles = 0;
+      let outboundFerry = false;
+      if (depot.isCustom) {
+        outboundDeadheadMiles = depot.outMiles;
+      } else if (pickup.isCustom) {
+        outboundDeadheadMiles = pickup.manualDepotMiles;
+      } else {
+        outboundDeadheadMiles = Math.max(8, haversineRoadMiles(depot.lat, depot.lon, pickup.lat, pickup.lon));
+        if (depot.island !== pickup.island) outboundFerry = true;
+      }
 
-      // 3. Calculate Leg-by-Leg Mileage, Driving Time & Sightseeing Dwell
-      let liveMiles = 0;
-      let totalDwellHrs = 0;
-      let totalParkingAndTolls = startHub.ulezFee + (dropoffKey !== 'SAME' ? endHub.ulezFee : 0);
+      // 2. LOADED TOUR LEGS (Pick-Up -> Stops -> Final Drop-Off)
+      let loadedTourMiles = 0;
+      let totalDwellHours = 0;
+      let totalParkingAndStaging = pickup.stagingFee + (dropoff.isRoundTrip ? 0 : dropoff.stagingFee);
+      let loadedFerries = 0;
+      let loadedFerryHours = 0;
+      let londonZoneDays = (pickup.londonZone || dropoff.londonZone) ? 1 : 0;
 
-      let prevPoint = { lat: startHub.lat, lng: startHub.lng };
-      const resolvedStops = state.selectedStopIds.map(id => DESTINATIONS.find(d => d.id === id)).filter(Boolean);
-
-      const includesIrishCrossing = resolvedStops.some(stop => stop.region === 'Republic of Ireland');
-      const hasUnpricedParking = resolvedStops.some(stop => stop.parkingFee === null);
-      const estimateNote = includesIrishCrossing
-        ? 'Irish Sea crossing requires a manual itinerary and quote. Mileage and times are rough estimates, and ferry and unpriced parking costs are excluded.'
-        : hasUnpricedParking ? 'Estimate excludes parking charges for stops marked “to confirm”.' : '';
+      let prevLat = pickup.lat;
+      let prevLon = pickup.lon;
+      let prevIsland = pickup.island;
 
       const legDetails = [];
-      resolvedStops.forEach(stop => {
-        const legMiles = Math.max(12, haversineRoadMiles(prevPoint.lat, prevPoint.lng, stop.lat, stop.lng));
-        // Average UK/EU coach speed ~46 mph including urban approaches
-        const legDriveHrs = legMiles / 46;
-        liveMiles += legMiles;
-        totalDwellHrs += stop.dwellHrs;
-        totalParkingAndTolls += stop.parkingFee ?? 0;
-        legDetails.push({ ...stop, legMiles, legDriveHrs });
-        prevPoint = { lat: stop.lat, lng: stop.lng };
+      state.stops.forEach(s => {
+        let legMiles = s.isCustom ? s.customMiles : Math.max(8, haversineRoadMiles(prevLat, prevLon, s.lat, s.lon));
+        if (!s.isCustom) {
+          prevLat = s.lat;
+          prevLon = s.lon;
+        }
+
+        let legFerry = false;
+        if (prevIsland !== s.island) {
+          loadedFerries += 1;
+          loadedFerryHours += 3.5;
+          legFerry = true;
+          prevIsland = s.island;
+        } else if (s.id === 'dover-calais') {
+          loadedFerries += 1;
+          loadedFerryHours += 2.5;
+          legFerry = true;
+        }
+
+        if (s.id === 'london-central') londonZoneDays += 1;
+
+        loadedTourMiles += legMiles;
+        totalDwellHours += s.dwellHours;
+        totalParkingAndStaging += s.parkingFeeGBP;
+
+        legDetails.push({ ...s, legMiles, legFerry });
       });
 
-      // Return / Drop-off Leg
-      const returnMiles = resolvedStops.length > 0
-        ? Math.max(12, haversineRoadMiles(prevPoint.lat, prevPoint.lng, endHub.lat, endHub.lng))
-        : (pickupKey === dropoffKey || dropoffKey === 'SAME' ? 35 : haversineRoadMiles(startHub.lat, startHub.lng, endHub.lat, endHub.lng));
-
-      liveMiles += returnMiles;
-      const deadheadMiles = Math.round((startHub.deadheadMiles + endHub.deadheadMiles) / 2);
-      const totalMiles = liveMiles + deadheadMiles;
-
-      // 4. Render Active Stops Sequence
-      document.getElementById('route-start-label').textContent = startHub.name;
-      document.getElementById('route-end-label').textContent = dropoffKey === 'SAME' ? `Return to ${startHub.name}` : `Drop-off at ${endHub.name}`;
-      document.getElementById('route-deadhead-note').textContent = `Includes ${deadheadMiles} mi depot deadhead positioning`;
-      document.getElementById('stop-count-label').textContent = `${resolvedStops.length} Stop${resolvedStops.length === 1 ? '' : 's'} Selected`;
-
-      const stopsContainer = document.getElementById('active-stops-list');
-      if (resolvedStops.length === 0) {
-        stopsContainer.innerHTML = `
-          <div class="p-4 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-400">
-            Local charter / airport transfer mode (no sightseeing stops added). Click any destination pill above to build a tour.
-          </div>
-        `;
+      // Final Loaded Leg from Last Stop to Final Drop-Off Hub
+      let finalLoadedLegMiles = 0;
+      if (state.stops.length > 0) {
+        finalLoadedLegMiles = Math.max(10, haversineRoadMiles(prevLat, prevLon, dropoff.lat, dropoff.lon));
+      } else if (!dropoff.isRoundTrip) {
+        finalLoadedLegMiles = Math.max(12, haversineRoadMiles(pickup.lat, pickup.lon, dropoff.lat, dropoff.lon));
       } else {
-        stopsContainer.innerHTML = legDetails.map((stop, idx) => `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-6 h-6 rounded-full bg-gold/25 text-navy font-extrabold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-navy truncate">${stop.name}</div>
-                <div class="text-[11px] text-slate-500">
-                  +${stop.legMiles} mi (~${stop.legDriveHrs.toFixed(1)}h drive) • ${stop.dwellHrs}h stop • Parking ${stop.parkingFee === null ? 'to confirm' : formatMoney(stop.parkingFee)}
-                </div>
-                <div class="text-[11px] text-slate-600">${stop.parkingNote} · Approx. ${stop.milesFromLondon} mi from London</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="moveStop(${idx}, -1)" title="Move Up" class="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-navy text-xs">↑</button>
-              <button type="button" onclick="moveStop(${idx}, 1)" title="Move Down" class="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-navy text-xs">↓</button>
-              <button type="button" onclick="removeStop(${idx})" title="Remove Stop" class="p-1 rounded hover:bg-rose-50 text-slate-400 hover:text-rose-600 text-xs font-bold">✕</button>
-            </div>
-          </div>
-        `).join('');
+        finalLoadedLegMiles = 35; // Local airport/city charter baseline
       }
 
-      // 5. UK / EU Drivers' Hours & Feasibility Guardrail (EC 561/2006)
-      const totalDriveHrs = totalMiles / 46;
-      const dailyAvgDriveHrs = totalDriveHrs / state.days;
-      // Add 1.0 hr daily walkaround check, staging, and passenger loading
-      const totalDutyHrs = totalDriveHrs + totalDwellHrs + (1.0 * state.days);
-      const dailyAvgDutyHrs = totalDutyHrs / state.days;
-
-      // Estimated finish time for single day
-      const estEndHour = Math.min(23.9, 8.0 + dailyAvgDutyHrs);
-      const endH = Math.floor(estEndHour);
-      const endM = Math.round((estEndHour - endH) * 60);
-      document.getElementById('est-finish-time').textContent = state.days === 1
-        ? `Est. ${String(endH).padStart(2, '0')}:${String(endM).padStart(2, '0')}`
-        : `Day ${state.days} Finish`;
-
-      document.getElementById('metric-miles').textContent = `${totalMiles} mi`;
-      document.getElementById('metric-deadhead').textContent = `incl. ${deadheadMiles} mi deadhead`;
-      document.getElementById('metric-driving').textContent = `${dailyAvgDriveHrs.toFixed(1)} hrs/d`;
-      document.getElementById('metric-duty').textContent = `${dailyAvgDutyHrs.toFixed(1)} hrs/d`;
-
-      const maxDriveLimit = doubleDriver ? 18.0 : 10.0; // 9h standard, 10h twice weekly
-      const standardDriveLimit = doubleDriver ? 18.0 : 9.0;
-      const maxDutyLimit = doubleDriver ? 21.0 : 15.0; // 13h standard, 15h reduced rest
-      const standardDutyLimit = doubleDriver ? 21.0 : 13.0;
-
-      document.getElementById('metric-driving-limit').textContent = doubleDriver ? '2-Driver Limit: 18h' : 'Limit: 9.0h (10h ext)';
-      document.getElementById('metric-duty-limit').textContent = doubleDriver ? '2-Driver Limit: 21h' : 'Limit: 13.0h (15h ext)';
-
-      const compCard = document.getElementById('compliance-card');
-      const compBadge = document.getElementById('compliance-badge');
-      const compBox = document.getElementById('compliance-alert-box');
-      const compHeadline = document.getElementById('compliance-headline');
-      const compDetail = document.getElementById('compliance-detail');
-
-      let complianceStatus = 'GREEN';
-      if (dailyAvgDriveHrs > maxDriveLimit || dailyAvgDutyHrs > maxDutyLimit) {
-        complianceStatus = 'RED';
-      } else if (dailyAvgDriveHrs > standardDriveLimit || dailyAvgDutyHrs > standardDutyLimit) {
-        complianceStatus = 'AMBER';
+      let finalLegFerry = false;
+      if (prevIsland !== dropoff.island) {
+        loadedFerries += 1;
+        loadedFerryHours += 3.5;
+        finalLegFerry = true;
       }
+      loadedTourMiles += finalLoadedLegMiles;
 
-      if (complianceStatus === 'RED') {
-        compCard.className = 'bg-white rounded-2xl border-2 border-rose-500 shadow-sm p-5 sm:p-6 transition-colors';
-        compBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300';
-        compBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-600 animate-ping"></span> BREACHES EC 561/2006';
-        compBox.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1.5';
-        compHeadline.textContent = 'Illegal Single-Driver Schedule — Action Required';
-        compDetail.textContent = `Daily driving (${dailyAvgDriveHrs.toFixed(1)}h) or duty spread (${dailyAvgDutyHrs.toFixed(1)}h) exceeds statutory UK/EU tachograph limits. Enable "Double-Manning (2nd Relief Driver)" or increase Charter Duration to ${Math.ceil(Math.max(totalDriveHrs / 9, totalDutyHrs / 13))} days.`;
-      } else if (complianceStatus === 'AMBER') {
-        compCard.className = 'bg-white rounded-2xl border-2 border-amber-400 shadow-sm p-5 sm:p-6 transition-colors';
-        compBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300';
-        compBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> EXTENDED SHIFT (AMBER)';
-        compBox.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1.5';
-        compHeadline.textContent = 'Uses Extended 10h Driving / 15h Spreadover Allowance';
-        compDetail.textContent = 'Permitted max twice per week under EC 561/2006 provided driver has 9h+ daily rest before/after. Tighten stop dwell times by 30 mins for a safer traffic buffer.';
+      // 3. RETURN EMPTY REPOSITIONING (Final Drop-Off Hub -> Home Depot)
+      let returnDeadheadMiles = 0;
+      let returnFerry = false;
+      if (depot.isCustom) {
+        returnDeadheadMiles = depot.retMiles;
+      } else if (dropoff.isCustom) {
+        returnDeadheadMiles = dropoff.manualDepotMiles;
       } else {
-        compCard.className = 'bg-white rounded-2xl border-2 border-emerald-500/60 shadow-sm p-5 sm:p-6 transition-colors';
-        compBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
-        compBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-600"></span> COMPLIANT';
-        compBox.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1.5';
-        compHeadline.textContent = 'Schedule clears UK PSV & EU Tachograph limits';
-        compDetail.textContent = 'Includes mandatory 45-minute tachograph rest break after every 4.5 hours of wheel time (absorbed within sightseeing dwell windows).';
+        returnDeadheadMiles = Math.max(8, haversineRoadMiles(dropoff.lat, dropoff.lon, depot.lat, depot.lon));
+        if (dropoff.island !== depot.island) returnFerry = true;
       }
 
-      if (includesIrishCrossing) {
-        complianceStatus = 'OPERATOR REVIEW';
-        compCard.className = 'bg-white rounded-2xl border-2 border-amber-400 shadow-sm p-5 sm:p-6';
-        compBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
-        compBadge.textContent = 'OPERATOR REVIEW';
-        compBox.className = 'p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950';
-        compHeadline.textContent = 'Confirm Irish Sea ferry and daily driver schedule';
-        compDetail.textContent = estimateNote;
-        document.getElementById('est-finish-time').textContent = 'Confirm timing';
+      // Calculate Required Extra Repositioning Charter Days (Outbound + Empty Return)
+      const outboundDriveHrs = outboundDeadheadMiles / 46;
+      const outboundExtraDays = outboundFerry ? 1.0 : (outboundDriveHrs > 4.5 ? 1.0 : (outboundDriveHrs > 2.5 ? 0.5 : 0));
+
+      const returnDriveHrs = returnDeadheadMiles / 46;
+      let returnExtraDays = 0;
+      if (returnFerry) {
+        // Sea crossing + UK drive back (e.g., Dublin -> Holyhead -> London)
+        returnExtraDays = returnDriveHrs > 4.5 ? 1.5 : 1.0;
+      } else if (returnDriveHrs > 5.0) {
+        // Long haul empty return (e.g., Edinburgh -> London ~410 mi)
+        returnExtraDays = 1.0;
+      } else if (returnDriveHrs > 2.2) {
+        // Medium haul empty return (e.g., Manchester -> London ~200 mi)
+        returnExtraDays = dropoffWindow === 'AFTERNOON' ? 1.0 : 0.5;
+      } else if (returnDriveHrs > 1.1 && dropoffWindow === 'AFTERNOON') {
+        // Moderate return after late afternoon drop-off (e.g., Stansted/Birmingham -> Heathrow)
+        returnExtraDays = 0.5;
       }
-      document.getElementById('destination-estimate-note').textContent = estimateNote;
 
-      // 6. Net B2B Rate Calculation
-      const vehicleHireCost = vehicle.dayRate * state.days;
-      const mileageCost = totalMiles * vehicle.perMile;
-      const nights = Math.max(0, state.days - 1);
-      const driverCount = doubleDriver ? 2 : 1;
-      const subsistenceCost = nights * 145 * driverCount; // £145/night driver hotel + meal allowance
-      const extrasCost = (doubleDriver ? 260 * state.days : 0) + (hasGuide ? 290 * state.days : 0);
+      const totalRepositionDays = outboundExtraDays + returnExtraDays;
+      const totalBilledDays = tourDays + totalRepositionDays;
+      const totalEmptyMiles = outboundDeadheadMiles + returnDeadheadMiles;
+      const grandTotalMiles = loadedTourMiles + totalEmptyMiles;
+      const totalFerries = loadedFerries + (outboundFerry ? 1 : 0) + (returnFerry ? 1 : 0);
 
-      const totalNetGbp = vehicleHireCost + mileageCost + totalParkingAndTolls + subsistenceCost + extrasCost;
-      const perPaxGbp = totalNetGbp / pax;
+      // Update Open-Jaw Badge & Depot Summary
+      const tripPill = document.getElementById('trip-type-pill');
+      const isOpenJaw = !dropoff.isRoundTrip || totalRepositionDays > 0;
+      if (isOpenJaw) {
+        tripPill.textContent = `Open-Jaw (+${totalRepositionDays.toFixed(1)}d Positioning)`;
+        tripPill.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300';
+      } else {
+        tripPill.textContent = 'Local Base Round-Trip';
+        tripPill.className = 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
+      }
 
-      document.getElementById('line-vehicle-label').textContent = `${vehicle.shortName} (${state.days} ${state.days === 1 ? 'Day' : 'Days'})`;
-      document.getElementById('line-vehicle-cost').textContent = formatMoney(vehicleHireCost);
+      document.getElementById('depot-positioning-summary').textContent =
+        `Out: ${outboundDeadheadMiles} mi • Return: ${returnDeadheadMiles} mi${returnFerry ? ' + Ferry' : ''}`;
 
-      document.getElementById('line-mileage-label').textContent = `Live & Deadhead Mileage (${totalMiles} mi)`;
-      document.getElementById('line-mileage-cost').textContent = formatMoney(mileageCost);
+      // Render Complete Depot-to-Depot Timeline
+      renderDepotTimeline(depot, pickup, dropoff, legDetails, finalLoadedLegMiles, finalLegFerry, outboundDeadheadMiles, outboundFerry, returnDeadheadMiles, returnFerry, returnExtraDays);
 
-      document.getElementById('line-parking-label').textContent = `Coach Parking, Tolls & ULEZ/CC`;
-      document.getElementById('line-parking-cost').textContent = formatMoney(totalParkingAndTolls);
+      // 4. EC 561/2006 & AETR DRIVERS' HOURS COMPLIANCE CHECK (Loaded Tour Days)
+      const loadedWheelHours = (loadedTourMiles / 44) + (state.stops.length * 0.25);
+      const avgLoadedDrivePerDay = loadedWheelHours / tourDays;
+      const loadedDutyHours = loadedWheelHours + totalDwellHours + loadedFerryHours + (tourDays * 1.0);
+      const avgLoadedDutyPerDay = loadedDutyHours / tourDays;
 
-      const subRow = document.getElementById('line-subsistence-row');
+      state.recommendedTourDays = Math.max(1, Math.ceil(loadedWheelHours / 8.5), Math.ceil(loadedDutyHours / 12.5));
+
+      updateGuardrailCard(
+        avgLoadedDrivePerDay,
+        avgLoadedDutyPerDay,
+        loadedTourMiles,
+        totalEmptyMiles,
+        totalRepositionDays,
+        totalFerries,
+        tourDays,
+        doubleDriver
+      );
+
+      // 5. FINANCIAL TARIFF CALCULATION (GBP Base)
+      const nights = Math.max(0, Math.ceil(totalBilledDays) - 1);
+      const ulezCost = londonZoneDays > 0 ? Math.min(tourDays, londonZoneDays) * 45 : 0;
+      const multiDayHotelParking = Math.max(0, tourDays - 1) * 25;
+      const totalParkingUlez = totalParkingAndStaging + ulezCost + multiDayHotelParking;
+
+      const loadedVehicleCost = vehicle.dayRate * tourDays;
+      const repositionVehicleCost = vehicle.dayRate * totalRepositionDays;
+      const mileageCost = grandTotalMiles * vehicle.perMile;
+      const ferryCost = totalFerries * vehicle.ferryFee;
+      const crewCount = doubleDriver ? 2 : 1;
+      const subsistenceCost = nights * 145 * crewCount;
+      const extrasCost = (doubleDriver ? 320 * totalBilledDays : 0) + (hasGuide ? 280 * tourDays : 0);
+
+      const totalNetGBP = loadedVehicleCost + repositionVehicleCost + mileageCost + totalParkingUlez + ferryCost + subsistenceCost + extrasCost;
+      const perPaxGBP = totalNetGBP / pax;
+
+      // Update UI Tariff Lines
+      document.getElementById('cost-loaded-label').textContent = `${vehicle.short} (${tourDays} Loaded Day${tourDays > 1 ? 's' : ''})`;
+      document.getElementById('cost-loaded-val').textContent = formatMoney(loadedVehicleCost);
+
+      const repoRow = document.getElementById('row-reposition-days');
+      if (totalRepositionDays > 0) {
+        repoRow.classList.remove('hidden');
+        repoRow.classList.add('flex');
+        document.getElementById('cost-reposition-label').textContent = `Empty Repositioning (+${totalRepositionDays.toFixed(1)}d: Out ${outboundExtraDays}d + Ret ${returnExtraDays}d)`;
+        document.getElementById('cost-reposition-val').textContent = formatMoney(repositionVehicleCost);
+      } else {
+        repoRow.classList.add('hidden');
+        repoRow.classList.remove('flex');
+      }
+
+      document.getElementById('cost-mileage-label').textContent = `Total Mileage (${loadedTourMiles} loaded + ${totalEmptyMiles} empty mi)`;
+      document.getElementById('cost-mileage-val').textContent = formatMoney(mileageCost);
+
+      document.getElementById('cost-parking-label').textContent = `Coach Parking, Airport Staging & ULEZ/CC`;
+      document.getElementById('cost-parking-val').textContent = formatMoney(totalParkingUlez);
+
+      const ferryRow = document.getElementById('row-ferry-cost');
+      if (ferryCost > 0) {
+        ferryRow.classList.remove('hidden');
+        ferryRow.classList.add('flex');
+        document.getElementById('cost-ferry-label').textContent = `Irish Sea / Channel Coach Ferry (${totalFerries}× Crossing)`;
+        document.getElementById('cost-ferry-val').textContent = formatMoney(ferryCost);
+      } else {
+        ferryRow.classList.add('hidden');
+        ferryRow.classList.remove('flex');
+      }
+
+      const subRow = document.getElementById('row-subsistence-cost');
       if (subsistenceCost > 0) {
         subRow.classList.remove('hidden');
         subRow.classList.add('flex');
-        document.getElementById('line-subsistence-label').textContent = `Driver Overnight & Meals (${nights} Night${nights > 1 ? 's' : ''} × ${driverCount})`;
-        document.getElementById('line-subsistence-cost').textContent = formatMoney(subsistenceCost);
+        document.getElementById('cost-subsistence-label').textContent = `Driver Overnights & Subsistence (${nights} Night${nights > 1 ? 's' : ''})`;
+        document.getElementById('cost-subsistence-val').textContent = formatMoney(subsistenceCost);
       } else {
         subRow.classList.add('hidden');
         subRow.classList.remove('flex');
       }
 
-      const extRow = document.getElementById('line-extras-row');
+      const extRow = document.getElementById('row-extras-cost');
       if (extrasCost > 0) {
         extRow.classList.remove('hidden');
         extRow.classList.add('flex');
         const parts = [];
-        if (doubleDriver) parts.push('2nd Relief Driver');
-        if (hasGuide) parts.push('Licensed Guide');
-        document.getElementById('line-extras-label').textContent = `${parts.join(' + ')} (${state.days}d)`;
-        document.getElementById('line-extras-cost').textContent = formatMoney(extrasCost);
+        if (doubleDriver) parts.push('2nd Driver');
+        if (hasGuide) parts.push('Blue Badge Guide');
+        document.getElementById('cost-extras-label').textContent = `${parts.join(' + ')}`;
+        document.getElementById('cost-extras-val').textContent = formatMoney(extrasCost);
       } else {
         extRow.classList.add('hidden');
         extRow.classList.remove('flex');
       }
 
-      document.getElementById('total-net-price').textContent = formatMoney(totalNetGbp);
-      document.getElementById('per-pax-price').textContent = `${formatMoney(perPaxGbp)} per passenger (${pax} pax)`;
+      document.getElementById('total-billed-days-note').textContent = `${totalBilledDays.toFixed(1)} total vehicle commitment days`;
+      document.getElementById('total-net-display').textContent = formatMoney(totalNetGBP);
+      document.getElementById('per-pax-display').textContent = formatMoney(perPaxGBP);
 
-      // Store snapshot for contract modal & clipboard export
-      state.lastCalculation = {
-        startHub,
-        endHub,
-        dropoffKey,
-        pax,
-        days: state.days,
-        vehicle,
-        resolvedStops,
-        estimateNote,
-        totalMiles,
-        deadheadMiles,
-        dailyAvgDriveHrs,
-        dailyAvgDutyHrs,
-        complianceStatus,
-        vehicleHireCost,
-        mileageCost,
-        totalParkingAndTolls,
-        subsistenceCost,
-        extrasCost,
-        totalNetGbp,
-        perPaxGbp,
-        doubleDriver,
-        hasGuide
+      // Save Snapshot for Contract Modal & Clipboard
+      state.snapshot = {
+        pax, tourDays, totalRepositionDays, totalBilledDays, nights,
+        depot, pickup, dropoff, vehicle, legDetails, finalLoadedLegMiles,
+        outboundDeadheadMiles, outboundFerry, returnDeadheadMiles, returnFerry,
+        loadedTourMiles, totalEmptyMiles, grandTotalMiles, totalFerries,
+        avgLoadedDrivePerDay, avgLoadedDutyPerDay,
+        loadedVehicleCost, repositionVehicleCost, mileageCost, totalParkingUlez,
+        ferryCost, subsistenceCost, extrasCost, totalNetGBP, perPaxGBP,
+        doubleDriver, hasGuide
       };
     }
 
-    // =========================================================================
-    // MODAL & CLIPBOARD ACTIONS
-    // =========================================================================
-    function openQuoteModal() {
-      updateContractPreview();
-      document.getElementById('quote-modal').classList.remove('hidden');
-    }
+    function renderDepotTimeline(depot, pickup, dropoff, legs, finalLoadedMiles, finalFerry, outMi, outFerry, retMi, retFerry, retDays) {
+      document.getElementById('stop-count-label').textContent = `${legs.length} Tour Stop${legs.length === 1 ? '' : 's'}`;
+      const el = document.getElementById('timeline-container');
 
-    function closeQuoteModal() {
-      document.getElementById('quote-modal').classList.add('hidden');
-    }
+      let html = `
+        <!-- Anchor 1: Outbound Deadhead -->
+        <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 font-extrabold text-[10px] uppercase">Deadhead</span>
+            <div>
+              <span class="font-bold text-navy-900">Depot (${depot.short}) → ${pickup.name}</span>
+              <span class="block text-[11px] text-slate-600">Empty positioning +${outMi} mi ${outFerry ? '• Includes Outbound Ferry Crossing' : ''}</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-amber-800 shrink-0">+${outMi} mi</span>
+        </div>
 
-    function updateContractPreview() {
-      const calc = state.lastCalculation;
-      if (!calc) return;
-
-      const dmcName = document.getElementById('dmc-name-input').value || 'Partner DMC';
-      const dmcRef = document.getElementById('dmc-ref-input').value || 'TBD';
-      const dmcDate = document.getElementById('dmc-date-input').value || 'TBD';
-
-      document.getElementById('doc-operator-name').textContent = document.getElementById('brand-name').textContent;
-      document.getElementById('doc-operator-sub').textContent = document.getElementById('brand-subtitle').textContent;
-      document.getElementById('doc-schedule-status').textContent = calc.estimateNote ? 'Indicative estimate · operator confirmation required' : '';
-      document.getElementById('doc-dmc-name').textContent = dmcName;
-      document.getElementById('doc-dmc-ref').textContent = dmcRef;
-      document.getElementById('doc-dmc-date').textContent = dmcDate;
-      document.getElementById('doc-vehicle').textContent = `${calc.vehicle.shortName} (${calc.pax} Pax)`;
-
-      const stopNames = calc.resolvedStops.length > 0
-        ? calc.resolvedStops.map(s => s.name).join(' → ')
-        : 'Direct Airport / Point-to-Point Transfer';
-
-      const endLabel = calc.dropoffKey === 'SAME' ? calc.startHub.name : calc.endHub.name;
-
-      document.getElementById('doc-route-summary').innerHTML = `
-        <strong>Start:</strong> ${calc.startHub.name} &nbsp;→&nbsp;
-        <strong>Stops:</strong> ${stopNames} &nbsp;→&nbsp;
-        <strong>Finish:</strong> ${endLabel}<br/>
-        <span class="text-slate-500 mt-1 inline-block">
-          Duration: ${calc.days} Day(s) • Est. Distance: ${calc.totalMiles} miles (incl. depot deadhead) •
-          Route status: <strong>${calc.complianceStatus}</strong> (${calc.dailyAvgDriveHrs.toFixed(1)}h avg wheel time/day)
-          ${calc.estimateNote ? `<br>${calc.estimateNote}` : ''}
-        </span>
+        <!-- Anchor 2: Group Pick-Up -->
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300/80 text-xs flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center text-[11px] shrink-0">PU</span>
+            <div>
+              <span class="font-extrabold text-navy-900 block">Group Pick-Up: ${pickup.name}</span>
+              <span class="text-[11px] text-emerald-800">Passengers board • Tour commences</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-extrabold text-emerald-700">Day 1</span>
+        </div>
       `;
 
-      let rowsHtml = `
-        <tr>
-          <td class="py-2">${calc.vehicle.name} — ${calc.days} Day(s) Charter</td>
-          <td class="py-2 text-right font-semibold">${formatMoney(calc.vehicleHireCost)}</td>
-        </tr>
-        <tr>
-          <td class="py-2">Fuel &amp; Mileage Allowance (${calc.totalMiles} miles)</td>
-          <td class="py-2 text-right font-semibold">${formatMoney(calc.mileageCost)}</td>
-        </tr>
-        <tr>
-          <td class="py-2">Coach Parking, Tolls &amp; London ULEZ/CC</td>
-          <td class="py-2 text-right font-semibold">${formatMoney(calc.totalParkingAndTolls)}</td>
-        </tr>
+      legs.forEach((leg, i) => {
+        html += `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center text-[11px] shrink-0 mt-0.5">${i + 1}</span>
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-extrabold text-navy-900">${leg.name}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${leg.region}</span>
+                    ${leg.legFerry ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800">Ferry Crossing</span>' : ''}
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">+${leg.legMiles} loaded mi • ${leg.dwellHours}h visit • Parking ${formatMoney(leg.parkingFeeGBP)}</p>
+                  <p class="text-[10px] text-amber-800/90 mt-0.5">${leg.parkingNote}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="moveStop(${i}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-bold text-navy-900">↑</button>
+                <button type="button" onclick="moveStop(${i}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-bold text-navy-900">↓</button>
+                <button type="button" onclick="removeStop(${i})" class="w-7 h-7 rounded-lg bg-white border border-rose-200 hover:bg-rose-50 text-rose-600 font-bold">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `
+        <!-- Anchor 3: Final Group Drop-Off -->
+        <div class="p-3 rounded-xl bg-navy-900/[0.05] border border-navy-900/20 text-xs flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center text-[11px] shrink-0">DO</span>
+            <div>
+              <span class="font-extrabold text-navy-900 block">Final Group Drop-Off: ${dropoff.name}</span>
+              <span class="text-[11px] text-slate-600">Final loaded leg +${finalLoadedMiles} mi ${finalFerry ? '(includes Sea Ferry)' : ''} • Passengers disembark</span>
+            </div>
+          </div>
+          <span class="text-[11px] font-extrabold text-navy-900 shrink-0">End Tour</span>
+        </div>
+
+        <!-- Anchor 4: Empty Return Repositioning to Depot -->
+        <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 font-extrabold text-[10px] uppercase">Empty Return</span>
+            <div>
+              <span class="font-bold text-navy-900">${dropoff.name} → Depot (${depot.short})</span>
+              <span class="block text-[11px] text-slate-600">
+                +${retMi} empty mi ${retFerry ? '+ Return Ferry Crossing' : ''} •
+                ${retDays > 0 ? `Requires +${retDays.toFixed(1)} return positioning day(s)` : 'Same-day local return to depot'}
+              </span>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-amber-800 shrink-0">+${retMi} mi</span>
+        </div>
       `;
-      if (calc.subsistenceCost > 0) {
-        rowsHtml += `
-          <tr>
-            <td class="py-2">Driver Overnight Accommodation &amp; Subsistence</td>
-            <td class="py-2 text-right font-semibold">${formatMoney(calc.subsistenceCost)}</td>
-          </tr>
-        `;
-      }
-      if (calc.extrasCost > 0) {
-        rowsHtml += `
-          <tr>
-            <td class="py-2">Additional Crew (${calc.doubleDriver ? '2nd Relief Driver' : ''}${calc.doubleDriver && calc.hasGuide ? ' + ' : ''}${calc.hasGuide ? 'Licensed Guide' : ''})</td>
-            <td class="py-2 text-right font-semibold">${formatMoney(calc.extrasCost)}</td>
-          </tr>
-        `;
-      }
-      document.getElementById('doc-line-items').innerHTML = rowsHtml;
-      document.getElementById('doc-total-amount').textContent = `${formatMoney(calc.totalNetGbp)} (${state.currency})`;
+
+      el.innerHTML = html;
     }
 
-    function confirmReservationRequest() {
-      closeQuoteModal();
-      showToast(`B2B Quote #${state.quoteRef} locked & dispatched to operations desk.`);
-    }
+    function updateGuardrailCard(drivePerDay, dutyPerDay, loadedMi, emptyMi, repoDays, totalFerries, tourDays, doubleDriver) {
+      const card = document.getElementById('guardrail-card');
+      const dot = document.getElementById('guardrail-dot');
+      const title = document.getElementById('guardrail-title');
+      const msg = document.getElementById('guardrail-message');
+      const fixBar = document.getElementById('guardrail-fix-bar');
+      const btnFix = document.getElementById('btn-apply-rec-days');
+      const aetrBox = document.getElementById('aetr-advisory-box');
 
-    function copyQuickSummary() {
-      const calc = state.lastCalculation;
-      if (!calc) return;
-      const brand = document.getElementById('brand-name').textContent;
-      const stops = calc.resolvedStops.length > 0 ? calc.resolvedStops.map(s => s.name).join(' → ') : 'Direct Transfer';
-      const summaryText = [
-        `${brand} — NET B2B CHARTER QUOTE (#${state.quoteRef})`,
-        `Vehicle: ${calc.vehicle.name} (${calc.pax} Pax | ${calc.days} Day${calc.days > 1 ? 's' : ''})`,
-        `Route: ${calc.startHub.name} → ${stops}`,
-        `Est. Distance: ${calc.totalMiles} mi | EC 561/2006 Status: ${calc.complianceStatus}`,
-        `Net Trade Rate: ${formatMoney(calc.totalNetGbp)} (${formatMoney(calc.perPaxGbp)}/pax) [${state.currency}]`,
-        calc.estimateNote
-      ].filter(Boolean).join('\n');
+      document.getElementById('drive-avg-badge').textContent = `${drivePerDay.toFixed(1)}h drive/day`;
+      document.getElementById('stat-loaded-miles').textContent = `${loadedMi.toLocaleString()} mi`;
+      document.getElementById('stat-deadhead-miles').textContent = `${emptyMi.toLocaleString()} mi`;
+      document.getElementById('stat-return-days').textContent = repoDays > 0 ? `+${repoDays.toFixed(1)} Day` : '0.0 Day';
 
-      // Use textarea + document.execCommand('copy') for reliable iFrame compatibility
-      const tempTextArea = document.createElement('textarea');
-      tempTextArea.value = summaryText;
-      tempTextArea.style.position = 'fixed';
-      tempTextArea.style.left = '-9999px';
-      document.body.appendChild(tempTextArea);
-      tempTextArea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Net B2B quote summary copied to clipboard!');
-      } catch (err) {
-        showToast('Unable to copy automatically — open the Quote modal to print/copy.', 'error');
+      aetrBox.classList.toggle('hidden', totalFerries === 0);
+
+      const maxDrive = doubleDriver ? 18.0 : 10.0;
+      const warnDrive = doubleDriver ? 16.0 : 9.0;
+      const maxDuty = doubleDriver ? 21.0 : 15.0;
+      const warnDuty = doubleDriver ? 19.0 : 13.0;
+
+      if (drivePerDay > maxDrive || dutyPerDay > maxDuty) {
+        card.className = 'rounded-2xl border-2 border-rose-500/60 bg-rose-50 p-5 shadow-xs transition-all';
+        dot.className = 'w-3.5 h-3.5 rounded-full bg-rose-600 animate-ping shrink-0';
+        title.className = 'font-display text-sm sm:text-base font-extrabold text-rose-950';
+        title.textContent = 'Status: RED (Exceeds EC 561/2006 Limits)';
+        msg.textContent = `Loaded tour pace (${drivePerDay.toFixed(1)}h wheel / ${dutyPerDay.toFixed(1)}h duty spread per day) breaches statutory UK/EU tachograph limits. Expand loaded tour to ${state.recommendedTourDays} day(s) or assign a 2-driver relief crew.`;
+        fixBar.classList.remove('hidden');
+        fixBar.classList.add('flex');
+        btnFix.textContent = `+ Set Loaded Tour to ${state.recommendedTourDays} Day(s)`;
+      } else if (drivePerDay > warnDrive || dutyPerDay > warnDuty) {
+        card.className = 'rounded-2xl border-2 border-amber-500/60 bg-amber-50 p-5 shadow-xs transition-all';
+        dot.className = 'w-3.5 h-3.5 rounded-full bg-amber-500 shrink-0';
+        title.className = 'font-display text-sm sm:text-base font-extrabold text-amber-950';
+        title.textContent = 'Status: AMBER (Uses Extended Shift Allowance)';
+        msg.textContent = `Uses 10h driving / 15h spreadover allowance (max twice weekly under EC 561/2006). Adding 1 extra loaded tour day provides a safer buffer for motorway congestion and ferry check-ins.`;
+        fixBar.classList.remove('hidden');
+        fixBar.classList.add('flex');
+        btnFix.textContent = `+ Expand Tour to ${Math.max(tourDays + 1, state.recommendedTourDays)} Day(s)`;
+      } else {
+        card.className = 'rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/90 p-5 shadow-xs transition-all';
+        dot.className = 'w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0';
+        title.className = 'font-display text-sm sm:text-base font-extrabold text-emerald-950';
+        title.textContent = 'Status: GREEN (Compliant)';
+        msg.textContent = `Loaded itinerary (${drivePerDay.toFixed(1)}h wheel/day) and empty depot repositioning clear statutory UK PSV & EC 561/2006 limits, including mandatory 45-min breaks.`;
+        fixBar.classList.add('hidden');
+        fixBar.classList.remove('flex');
       }
-      document.body.removeChild(tempTextArea);
     }
 
     // =========================================================================
-    // WHITE-LABEL OPERATOR MODAL CONTROLS
+    // 6. WHITE-LABEL OPERATOR MODAL, CONTRACT GENERATOR & CLIPBOARD COPY
     // =========================================================================
-    function toggleWhiteLabelModal() {
-      const modal = document.getElementById('whitelabel-modal');
-      modal.classList.toggle('hidden');
+    function openOperatorModal() {
+      document.getElementById('operator-modal').classList.remove('hidden');
     }
 
-    function applyQuickBrand(name, sub) {
-      document.getElementById('wl-name-input').value = name;
-      document.getElementById('wl-sub-input').value = sub;
+    function closeOperatorModal() {
+      document.getElementById('operator-modal').classList.add('hidden');
     }
 
-    function saveWhiteLabelBranding() {
-      const name = document.getElementById('wl-name-input').value.trim() || 'ApexRoute B2B';
-      const sub = document.getElementById('wl-sub-input').value.trim() || 'UK & Europe Inbound Coach Charter & Itinerary Engine';
-      document.getElementById('brand-name').textContent = name;
-      document.getElementById('brand-subtitle').textContent = sub;
-      document.getElementById('footer-brand-name').textContent = name;
-      toggleWhiteLabelModal();
-      showToast(`White-label branding switched to "${name}"`);
+    function applyOperatorPreset(key) {
+      if (key === 'evershine') {
+        document.getElementById('op-name-in').value = 'Evershine Transport Limited';
+        document.getElementById('op-tag-in').value = 'PSV Licensed UK & Ireland Coach Operations • Feltham / Heathrow LHR';
+        document.getElementById('op-email-in').value = 'info@ukinboundgroundtransport.com';
+        document.getElementById('op-phone-in').value = '+44 (0) 20 8890 4421';
+        document.getElementById('depot-select').value = 'DEPOT_LHR';
+        onDepotChange();
+      } else if (key === 'royalroam') {
+        document.getElementById('op-name-in').value = 'Royal Roam Tours B2B';
+        document.getElementById('op-tag-in').value = 'Small-Group & Private UK/Ireland Charter Desk';
+        document.getElementById('op-email-in').value = 'trade@royalroamtours.com';
+        document.getElementById('op-phone-in').value = '+44 (0) 20 7946 0821';
+        document.getElementById('depot-select').value = 'DEPOT_LHR';
+        onDepotChange();
+      }
+    }
+
+    function saveOperatorSettings() {
+      const name = document.getElementById('op-name-in').value.trim() || 'ApexRoute B2B';
+      const tag = document.getElementById('op-tag-in').value.trim() || 'Universal UK, Ireland & Europe Coach Charter Engine';
+      document.getElementById('brand-name-display').textContent = name;
+      document.getElementById('brand-tagline-display').textContent = tag;
+      closeOperatorModal();
+      showToast(`White-label branding updated to ${name}`);
+    }
+
+    function openContractModal() {
+      const s = state.snapshot;
+      if (!s) return;
+
+      document.getElementById('doc-op-title').textContent = document.getElementById('op-name-in').value.trim();
+      document.getElementById('doc-op-sub').textContent = document.getElementById('op-tag-in').value.trim();
+      document.getElementById('doc-op-contact').textContent = `${document.getElementById('op-email-in').value.trim()} • ${document.getElementById('op-phone-in').value.trim()}`;
+      document.getElementById('doc-quote-ref').textContent = `Ref: #${state.quoteRef}`;
+      document.getElementById('doc-buyer-name').textContent = document.getElementById('buyer-name').value.trim() || 'Partner DMC';
+      document.getElementById('doc-dep-date').textContent = document.getElementById('departure-date').value || 'TBD';
+      document.getElementById('doc-veh-pax').textContent = `${s.vehicle.short} (${s.pax} Pax)`;
+      document.getElementById('doc-depot-name').textContent = s.depot.short;
+      document.getElementById('doc-curr').textContent = state.currency;
+
+      const stopsList = s.legDetails.length > 0
+        ? s.legDetails.map((l, i) => `${i + 1}. ${l.name} (${l.dwellHours}h)`).join(' → ')
+        : 'Direct Point-to-Point / Airport Charter';
+
+      document.getElementById('doc-routing-summary').innerHTML = `
+        <p><strong>Group Pick-Up:</strong> ${s.pickup.name} &nbsp;|&nbsp; <strong>Final Drop-Off:</strong> ${s.dropoff.name}</p>
+        <p><strong>Tour Itinerary:</strong> ${stopsList}</p>
+        <p class="text-slate-600">
+          <strong>Commitment:</strong> ${s.tourDays} Loaded Day(s) + ${s.totalRepositionDays.toFixed(1)} Empty Repositioning Day(s) = <strong>${s.totalBilledDays.toFixed(1)} Total Days</strong><br/>
+          <strong>Distance Breakdown:</strong> ${s.loadedTourMiles.toLocaleString()} loaded mi + ${s.totalEmptyMiles.toLocaleString()} depot deadhead/return mi = <strong>${s.grandTotalMiles.toLocaleString()} Total Miles</strong>
+        </p>
+      `;
+
+      let rows = `
+        <tr><td class="py-2">${s.vehicle.name} — ${s.tourDays} Loaded Tour Day(s)</td><td class="py-2 text-right font-bold">${formatMoney(s.loadedVehicleCost)}</td></tr>
+      `;
+      if (s.repositionVehicleCost > 0) {
+        rows += `<tr><td class="py-2">Empty Depot Positioning &amp; Return Repositioning (${s.totalRepositionDays.toFixed(1)} Day(s))</td><td class="py-2 text-right font-bold">${formatMoney(s.repositionVehicleCost)}</td></tr>`;
+      }
+      rows += `
+        <tr><td class="py-2">Total Fuel &amp; Mileage (${s.grandTotalMiles.toLocaleString()} mi incl. deadhead)</td><td class="py-2 text-right font-bold">${formatMoney(s.mileageCost)}</td></tr>
+        <tr><td class="py-2">Coach Parking, Airport Staging &amp; London ULEZ/CC</td><td class="py-2 text-right font-bold">${formatMoney(s.totalParkingUlez)}</td></tr>
+      `;
+      if (s.ferryCost > 0) {
+        rows += `<tr><td class="py-2">Irish Sea / Cross-Channel Coach Ferry (${s.totalFerries}× Crossing)</td><td class="py-2 text-right font-bold">${formatMoney(s.ferryCost)}</td></tr>`;
+      }
+      if (s.subsistenceCost > 0) {
+        rows += `<tr><td class="py-2">Driver Overnight Hotel &amp; Subsistence (${s.nights} Night(s))</td><td class="py-2 text-right font-bold">${formatMoney(s.subsistenceCost)}</td></tr>`;
+      }
+      if (s.extrasCost > 0) {
+        rows += `<tr><td class="py-2">Additional Crew / Licensed Guide</td><td class="py-2 text-right font-bold">${formatMoney(s.extrasCost)}</td></tr>`;
+      }
+
+      document.getElementById('doc-tariff-body').innerHTML = rows;
+      document.getElementById('doc-total-val').textContent = formatMoney(s.totalNetGBP);
+
+      document.getElementById('contract-modal').classList.remove('hidden');
+    }
+
+    function closeContractModal() {
+      document.getElementById('contract-modal').classList.add('hidden');
+    }
+
+    function copyWhatsAppQuote() {
+      const s = state.snapshot;
+      if (!s) return;
+      const opName = document.getElementById('op-name-in').value.trim();
+      const buyer = document.getElementById('buyer-name').value.trim();
+      const stops = s.legDetails.length > 0 ? s.legDetails.map(l => l.name).join(' → ') : 'Direct Transfer';
+
+      const msg = [
+        `*${opName} — NET B2B CHARTER QUOTE (#${state.quoteRef})*`,
+        `Buyer: ${buyer}`,
+        `Vehicle: ${s.vehicle.name} (${s.pax} Pax)`,
+        `Pick-Up: ${s.pickup.name}`,
+        `Route: ${stops}`,
+        `Final Drop-Off: ${s.dropoff.name}`,
+        `Duration: ${s.tourDays} Loaded Day(s) + ${s.totalRepositionDays.toFixed(1)} Empty Repositioning Day(s)`,
+        `Mileage: ${s.loadedTourMiles} loaded + ${s.totalEmptyMiles} deadhead/return (${s.grandTotalMiles} total mi)`,
+        `Total Net Rate: ${formatMoney(s.totalNetGBP)} (${formatMoney(s.perPaxGBP)}/pax) [${state.currency}]`
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = msg;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Net B2B quote copied for WhatsApp / WeChat / Email!');
     }
   </script>
 </body>
